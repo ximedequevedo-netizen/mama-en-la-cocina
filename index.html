@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Mamá en la cocina">
+<meta name="theme-color" content="#e0573d">
+<title>Mamá en la cocina</title>
+<style>
+:root{--rojo:#e0573d;--rojo2:#c4432b;--crema:#fff7ec;--amarillo:#f6b93b;--texto:#3a2a22;--gris:#8a7a70;--verde:#1d6b3a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;background:var(--crema);color:var(--texto)}
+#app{display:flex;flex-direction:column;height:100%}
+header{background:var(--rojo);color:#fff;padding:calc(env(safe-area-inset-top) + 14px) 18px 16px;display:flex;align-items:center;gap:12px;border-radius:0 0 26px 26px}
+header svg{width:52px;height:52px;flex:none}
+header h1{margin:0;font-size:24px;letter-spacing:.3px}
+header p{margin:0;font-size:13px;opacity:.9}
+#vista{flex:1;overflow-y:auto;padding:16px;-webkit-overflow-scrolling:touch}
+.tarjeta{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:0;background:#fff;border-radius:20px;padding:14px;margin-bottom:12px;box-shadow:0 2px 8px rgba(120,60,30,.1);font:inherit;color:inherit}
+.emoji{flex:none;width:54px;height:54px;border-radius:16px;background:#ffe9c7;display:flex;align-items:center;justify-content:center;font-size:30px}
+.emoji img{width:100%;height:100%;object-fit:cover;border-radius:16px}
+.foto{width:100%;height:190px;object-fit:cover;border-radius:18px;margin-bottom:12px}
+.tarjeta h2{margin:0 0 4px;font-size:17px;line-height:1.2}
+.tarjeta span{font-size:13px;color:var(--gris)}
+.tarjeta .falta{color:var(--rojo2);font-weight:600}
+nav{display:flex;background:#fff;padding:8px 4px calc(env(safe-area-inset-bottom) + 8px);box-shadow:0 -2px 10px rgba(0,0,0,.08)}
+nav button{flex:1;border:0;background:none;padding:8px 0;font:inherit;font-size:12px;color:var(--gris);display:flex;flex-direction:column;align-items:center;gap:2px;position:relative}
+nav button b{font-size:24px;font-weight:400}
+nav button.on{color:var(--rojo);font-weight:700}
+.badge{position:absolute;top:2px;right:22%;background:var(--rojo);color:#fff;border-radius:10px;min-width:18px;height:18px;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 5px}
+.atras{border:0;background:#ffe9c7;color:var(--rojo2);font:inherit;font-weight:700;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+.titulo{font-size:24px;margin:0 0 10px;line-height:1.2}
+.datos{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.dato{background:#fff;border-radius:14px;padding:8px 12px;font-size:14px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+h3{margin:20px 0 8px;font-size:16px;color:var(--rojo2)}
+.ing label{display:flex;gap:12px;align-items:center;background:#fff;border-radius:14px;padding:12px;margin-bottom:6px;font-size:16px}
+.ing input{width:24px;height:24px;accent-color:var(--rojo);flex:none}
+.ing input:checked+span{text-decoration:line-through;opacity:.4}
+.pasos{list-style:none;margin:0;padding:0;counter-reset:p}
+.pasos li{counter-increment:p;display:flex;gap:12px;background:#fff;border-radius:14px;padding:12px;margin-bottom:8px;font-size:16px;line-height:1.4}
+.pasos li::before{content:counter(p);flex:none;width:28px;height:28px;border-radius:50%;background:var(--amarillo);color:#5a3b00;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px}
+.aviso{background:#fff3cd;color:#6b5200;border-radius:14px;padding:12px;margin-top:14px;font-size:15px}
+.limpia{background:#e4f4e8;color:var(--verde);border-radius:14px;padding:12px;margin-top:14px;font-size:15px}
+.estado{border-radius:14px;padding:12px;font-size:15px;margin:10px 0}
+.estado.ok{background:#e4f4e8;color:var(--verde)}
+.estado.no{background:#fde4df;color:var(--rojo2)}
+.banner{width:100%;border:0;background:#fff3cd;color:#6b5200;border-radius:14px;padding:12px;font:inherit;font-size:15px;margin-bottom:12px;text-align:left}
+.btn{width:100%;border:0;background:var(--rojo);color:#fff;font:inherit;font-weight:700;font-size:17px;border-radius:16px;padding:16px;margin-top:16px}
+.btn.sec{background:#ffe9c7;color:var(--rojo2)}
+.fila{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:10px 12px;margin-bottom:6px;font-size:16px}
+.fila .n{flex:1}
+.fila .n small{display:block;color:var(--gris);font-size:12px}
+.mini{border:0;background:#ffe9c7;color:var(--rojo2);font:inherit;font-weight:700;border-radius:12px;padding:8px 12px;font-size:15px}
+.cant{min-width:42px;text-align:center;font-weight:700}
+.chipx{display:inline-block;border:0;background:#fff;border-radius:14px;padding:10px 14px;margin:0 8px 8px 0;font:inherit;font-size:15px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.chipx.off{background:#fde4df;color:var(--rojo2);text-decoration:line-through}
+.inp{flex:1;border:0;font:inherit;font-size:16px;background:transparent;outline:none;min-width:0}
+.pie{text-align:center;color:var(--gris);font-size:13px;padding:14px 0 6px}
+.vacio{text-align:center;color:var(--gris);padding:24px 0}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+  <svg viewBox="0 0 64 64" aria-label="La Ollita">
+    <circle cx="32" cy="32" r="31" fill="#fff"/>
+    <path d="M32 21c-3-4-9-2-9 2 0 3 4 6 9 9 5-3 9-6 9-9 0-4-6-6-9-2z" fill="#f6b93b"/>
+    <rect x="14" y="34" width="36" height="17" rx="6" fill="#c4432b"/>
+    <rect x="11" y="37" width="6" height="5" rx="2.5" fill="#c4432b"/>
+    <rect x="47" y="37" width="6" height="5" rx="2.5" fill="#c4432b"/>
+    <rect x="17" y="31" width="30" height="5" rx="2.5" fill="#e0573d"/>
+    <circle cx="26" cy="43" r="1.8" fill="#fff"/><circle cx="38" cy="43" r="1.8" fill="#fff"/>
+    <path d="M28 46.5q4 3 8 0" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  </svg>
+  <div><h1>Mamá en la cocina</h1><p>con la Ollita · para cocinar juntos</p></div>
+</header>
+<div id="vista"></div>
+<nav id="nav"></nav>
+</div>
+
+<script>
+const TIP="Sofrito = la base de cocina con cilantro del frasco. Cuchara = cucharada sopera. Taza = taza de medir. Aceite = aceite de oliva extra virgen.";
+const CATS=[{id:"almuerzo",n:"Almuerzo",e:"🍽️"},{id:"cena",n:"Cena",e:"🌙"},{id:"facil",n:"Fácil",e:"⚡"},{id:"congelar",n:"Congelar",e:"❄️"},{id:"extras",n:"Extras",e:"🍰"},{id:"super",n:"Súper",e:"🛒"}];
+/* DESPENSA: t "c" = se cuenta (baja al cocinar). t "h" = hay / no hay (lo marcan ellos). s: W Walmart, C Costco */
+const P=[
+ {k:"champi",s:"W",n:"Champiñones",t:"c",u:"paquetes",ini:2,min:1,step:1},
+ {k:"zanahoria",s:"W",n:"Zanahorias congeladas",t:"c",u:"bolsas",ini:1,min:0,step:.5},
+ {k:"huevos",s:"W",n:"Huevos",t:"c",u:"huevos",ini:18,min:4,step:1},
+ {k:"tortillas",s:"W",n:"Tortillas de harina",t:"c",u:"paquetes",ini:1,min:0,step:.5},
+ {k:"molida",s:"C",n:"Carne molida (chubs de 1 lb)",t:"c",u:"libras",ini:10,min:2,step:.5},
+ {k:"pure",s:"C",n:"Puré de papa (bolsas de 32 oz)",t:"c",u:"bolsas",ini:2,min:0,step:.5},
+ {k:"sirloin",s:"C",n:"Carne (bife o tiras)",t:"h",h:true},
+ {k:"pollo",s:"C",n:"Pollo (pechuga o muslos)",t:"h",h:true},
+ {k:"tiras",s:"C",n:"Tiras de pollo congeladas",t:"h",h:true},
+ {k:"ravioles",s:"C",n:"Ravioles de langosta Rana",t:"h",h:true},
+ {k:"noquis",s:"C",n:"Ñoquis",t:"h",h:true},
+ {k:"aceite",s:"W",n:"Aceite de oliva extra virgen",t:"h",h:true},
+ {k:"mantequilla",s:"W",n:"Mantequilla",t:"h",h:true},
+ {k:"sofrito",s:"W",n:"Sofrito (base de cilantro)",t:"h",h:true},{k:"ajo",s:"W",n:"Ajo picado",t:"h",h:true},
+ {k:"cebolla",s:"W",n:"Cebolla picada",t:"h",h:true},{k:"ketchup",s:"W",n:"Ketchup",t:"h",h:true},
+ {k:"mostaza",s:"W",n:"Mostaza",t:"h",h:true},{k:"crema",s:"W",n:"Crema para cocinar",t:"h",h:true},
+ {k:"teriyaki",s:"W",n:"Salsa teriyaki",t:"h",h:true},{k:"soya",s:"W",n:"Salsa de soya",t:"h",h:true},
+ {k:"tomate",s:"W",n:"Pasta de tomate",t:"h",h:true},{k:"arroz",s:"W",n:"Arroz",t:"h",h:true},
+ {k:"papa",s:"W",n:"Papas",t:"h",h:true},{k:"papasfritas",s:"W",n:"Papas fritas congeladas",t:"h",h:false},{k:"papasam",s:"W",n:"Papitas amarillas",t:"h",h:true},
+ {k:"leche",s:"W",n:"Leche",t:"h",h:true},{k:"cacao",s:"W",n:"Cacao",t:"h",h:true},{k:"avena",s:"W",n:"Avena",t:"h",h:true},
+ {k:"chispas",s:"W",n:"Chispas de chocolate",t:"h",h:true},{k:"cheddar",s:"W",n:"Queso cheddar",t:"h",h:true},
+ {k:"parmesano",s:"W",n:"Parmesano rallado",t:"h",h:true},{k:"fideos",s:"W",n:"Fideos",t:"h",h:true},{k:"polvo",s:"W",n:"Polvo de hornear",t:"h",h:true},
+ {k:"tocino",s:"W",n:"Tocino",t:"h",h:true},{k:"salchicha",s:"W",n:"Salchicha italiana",t:"h",h:true},
+ {k:"frijoles",s:"W",n:"Frijoles negros (lata)",t:"h",h:true},{k:"lentejas",s:"W",n:"Lentejas (lata)",t:"h",h:true},
+ {k:"hashb",s:"W",n:"Hash browns congelados",t:"h",h:true},{k:"yogur",s:"W",n:"Yogur griego",t:"h",h:true},
+ {k:"bayas",s:"W",n:"Bayas congeladas",t:"h",h:true},{k:"canela",s:"W",n:"Canela y vainilla",t:"h",h:true},
+ {k:"risotto",s:"W",n:"Risotto Lundberg (caja)",t:"h",h:true},{k:"salmon",s:"W",n:"Salmón ahumado",t:"h",h:true},
+ {k:"camaron",s:"W",n:"Camarones",t:"h",h:true},{k:"qcrema",s:"W",n:"Queso crema",t:"h",h:true},
+ {k:"vinagre",s:"W",n:"Vinagre de arroz",t:"h",h:true},
+ {k:"bolsas",s:"W",n:"Bolsas o recipientes para congelar",t:"h",h:true}
+];
+const R=[
+{id:"stroganoffpollo",n:"Strogonoff de pollo",e:"🍗",c:["almuerzo"],min:30,ap:"Sartén",
+ usa:[["pollo"],["aceite"],["cebolla"],["ajo"],["champi",1],["ketchup"],["mostaza"],["crema"],["arroz"]],
+ ing:["1 pechuga grande de pollo (unas 12 oz) en tiras","1 cda de aceite de oliva extra virgen","2 cdas de cebolla picada del frasco","1/2 cda de ajo picado","1 paquete de champiñones rebanados (escurridos si son de lata)","1 cda de ketchup","1 cdta de mostaza","1/2 taza de crema para cocinar (heavy cream)","Sal y pimienta","Arroz para acompañar"],
+ pasos:["Sazona el pollo con sal y pimienta.","Sartén a fuego medio-alto con el aceite. Pon el pollo 6-8 min, moviéndolo, hasta que no quede rosado.","Agrega la cebolla y el ajo. Revuelve 2 min.","Agrega los champiñones, el ketchup y la mostaza. Revuelve 2 min.","Baja el fuego. Agrega la crema y calienta 2-3 min, sin dejar que hierva fuerte.","Prueba la sal y sirve sobre arroz."],
+ limpia:"Una sartén."},
+{id:"stroganoffcarne",n:"Strogonoff de carne",e:"🥩",c:["cena"],min:30,ap:"Sartén",
+ usa:[["sirloin"],["aceite"],["cebolla"],["ajo"],["champi",1],["ketchup"],["mostaza"],["crema"],["arroz"]],
+ ing:["1/2 lb de carne en tiras finas","1 cda de aceite de oliva extra virgen","2 cdas de cebolla picada del frasco","1/2 cda de ajo picado","1 paquete de champiñones rebanados (escurridos si son de lata)","1 cda de ketchup","1 cdta de mostaza","1/2 taza de crema para cocinar (heavy cream)","Sal y pimienta","Arroz para acompañar"],
+ pasos:["Sazona la carne con sal y pimienta.","Sartén a fuego medio-alto con el aceite. Carne en tiras: 3-4 min, hasta dorar por fuera.","Agrega la cebolla y el ajo. Revuelve 2 min.","Agrega champiñones, ketchup y mostaza. Revuelve 2 min.","Baja el fuego. Agrega la crema y calienta 2-3 min, sin hervir fuerte.","Prueba la sal y sirve sobre arroz."],
+ limpia:"Una sartén."},
+{id:"arrozpollo",foto:34683317,n:"Arroz con pollo y champiñones",e:"🍚",c:["almuerzo"],min:40,ap:"Arrocera",
+ usa:[["arroz"],["pollo"],["champi",1],["sofrito"],["ajo"]],
+ ing:["1 taza de arroz","1 1/3 tazas de agua","1 pechuga pequeña de pollo en cubos de 2 cm","1 paquete de champiñones rebanados (escurridos si son de lata)","1 cda de sofrito","1/2 cdta de ajo picado","1/2 cdta de paprika","Sal y pimienta"],
+ pasos:["Lava el arroz y ponlo en la arrocera con el agua.","Mezcla el pollo con sal, pimienta y paprika.","Agrega sofrito, ajo y pollo sobre el arroz. Champiñones arriba.","Programa White Rice (Arroz blanco).","Corta un cubo de pollo: debe estar blanco por dentro. Si no, usa Steam 10 min más.","Revuelve y sirve."],
+ limpia:"Solo la olla de la arrocera."},
+{id:"pollogui",foto:34822475,n:"Pollo guisado con papa y zanahoria",e:"🥔",c:["almuerzo"],min:35,ap:"Olla",
+ usa:[["pollo"],["aceite"],["sofrito"],["ajo"],["cebolla"],["papa"],["zanahoria",.5],["tomate"]],
+ ing:["1 pechuga de pollo en cubos de 2 cm","1 cda de aceite de oliva extra virgen","1 cda de sofrito","1/2 cda de ajo picado","2 cdas de cebolla picada del frasco","1 papa mediana en cubos de 2 cm","1 taza de zanahorias congeladas (media bolsa)","1 cda de pasta de tomate","1 taza de agua","1/2 cdta de paprika","Sal y pimienta"],
+ pasos:["Olla a fuego medio con el aceite. Pon el pollo 5 min, moviéndolo.","Agrega sofrito, ajo, cebolla y paprika. Revuelve 2 min.","Agrega papa, zanahoria, pasta de tomate y 1 taza de agua. Revuelve.","Cuando hierva, tapa y baja el fuego. Cocina 20 min.","Pincha una papa: debe estar suave. Prueba la sal y sirve."],
+ limpia:"Una olla."},
+{id:"polloteriyaki",n:"Pollo teriyaki con champiñones",e:"🥢",c:["cena"],min:25,ap:"Sartén",
+ usa:[["pollo"],["aceite"],["teriyaki"],["soya"],["zanahoria",.5],["champi",1],["arroz"]],
+ ing:["1 pechuga de pollo en cubos de 2 cm","1 cda de aceite de oliva extra virgen","3 cdas de salsa teriyaki","1 cda de salsa de soya","1 taza de zanahorias congeladas (media bolsa)","1 paquete de champiñones rebanados (escurridos si son de lata)","1/4 taza de agua","Arroz para acompañar"],
+ pasos:["Sartén a fuego medio-alto con el aceite. Pollo 6-8 min, hasta que no quede rosado.","Agrega zanahorias y champiñones. Revuelve 3 min.","Agrega teriyaki, soya y 1/4 taza de agua.","Cocina 3-4 min, hasta que la salsa espese un poco.","Sirve sobre arroz."],
+ limpia:"Una sartén."},
+{id:"arrozcarne",foto:34683317,n:"Arroz con carne molida y cheddar",e:"🥘",c:["almuerzo"],min:40,ap:"Olla",
+ usa:[["molida",.5],["aceite"],["sofrito"],["ajo"],["cebolla"],["tomate"],["arroz"],["cheddar"]],
+ ing:["1/2 lb de carne molida","1 cda de aceite de oliva extra virgen","1 cda de sofrito","1/2 cda de ajo picado","2 cdas de cebolla picada del frasco","1 cda de pasta de tomate","1 taza de arroz","1 1/3 tazas de agua","1/2 cdta de paprika","Sal y pimienta","Queso cheddar rallado"],
+ pasos:["Olla con tapa a fuego medio con el aceite.","Pon la carne 6-8 min, desmenuzándola, hasta que no quede rosada.","Agrega sofrito, ajo, cebolla, pasta de tomate y paprika. Revuelve 2 min.","Agrega el arroz (lavado y escurrido) y el agua. Sal y pimienta. Revuelve.","Cuando hierva, baja el fuego al mínimo, tapa y cocina 20 min sin destapar.","Apaga y deja tapado 10 min. Revuelve, agrega el cheddar y sirve."],
+ limpia:"Una olla."},
+{id:"fideocarne",foto:31637793,n:"Fideo con carne molida",e:"🍝",c:["almuerzo"],min:30,ap:"Olla",
+ usa:[["molida",.5],["aceite"],["sofrito"],["ajo"],["cebolla"],["tomate"],["fideos"]],
+ ing:["1/2 lb de carne molida","1 cda de aceite de oliva extra virgen","1 cda de sofrito","1/2 cda de ajo picado","2 cdas de cebolla picada del frasco","1 cda de pasta de tomate","2 tazas de agua","1 taza de fideos secos (cortos, o spaghetti partido)","Sal y pimienta","Parmesano para servir"],
+ pasos:["Olla a fuego medio con el aceite. Pon la carne 6-8 min, desmenuzándola, hasta que no quede rosada.","Agrega sofrito, ajo, cebolla y pasta de tomate. Revuelve 2 min.","Agrega 2 tazas de agua. Cuando hierva, agrega los fideos y revuelve.","Cocina sin tapa el tiempo que dice el paquete, revolviendo seguido. Si se seca, agrega 1/4 taza de agua.","Cuando los fideos estén tiernos y quede poca salsa, apaga. Sal y pimienta.","Sirve con parmesano."],
+ limpia:"Una olla."},
+{id:"tacos",foto:18574183,n:"Tacos de carne molida",e:"🌮",c:["cena"],min:25,ap:"Sartén",
+ usa:[["molida",.5],["sofrito"],["ajo"],["cebolla"],["tomate"],["tortillas",.5],["cheddar"]],
+ ing:["1/2 lb de carne molida","1 cda de sofrito","1/2 cda de ajo picado","2 cdas de cebolla picada del frasco","1 cda de pasta de tomate","1/2 cdta de paprika","1/4 taza de agua","Sal y pimienta","4 tortillas de harina","Queso cheddar rallado","Yogur griego (opcional)"],
+ pasos:["Sartén a fuego medio. Pon la carne 6-8 min, desmenuzándola, hasta que no quede rosada.","Agrega sofrito, ajo, cebolla, pasta de tomate y paprika. Revuelve 2 min.","Agrega 1/4 taza de agua y cocina 3-4 min, hasta que espese. Sal y pimienta.","Calienta las tortillas 15 seg en el microondas.","Rellena con la carne, el queso y una cucharada de yogur."],
+ limpia:"Una sartén."},
+{id:"picadillo",n:"Picadillo de carne con papa y zanahoria",e:"🥕",c:["almuerzo"],min:35,ap:"Olla",
+ usa:[["molida",.5],["sofrito"],["ajo"],["cebolla"],["tomate"],["papa"],["zanahoria",.5],["arroz"]],
+ ing:["1/2 lb de carne molida","1 cda de sofrito","1/2 cda de ajo picado","2 cdas de cebolla picada del frasco","1 cda de pasta de tomate","1 papa mediana en cubos de 1 cm","1 taza de zanahorias congeladas (media bolsa)","1 taza de agua","Sal y pimienta","Arroz para acompañar"],
+ pasos:["Olla a fuego medio. Pon la carne 6-8 min, desmenuzándola, hasta que no quede rosada.","Agrega sofrito, ajo, cebolla y pasta de tomate. Revuelve 2 min.","Agrega la papa, la zanahoria y 1 taza de agua.","Cuando hierva, tapa, baja el fuego y cocina 15-20 min, hasta que la papa esté suave.","Si queda con mucho caldo, destapa y cocina 3 min más. Sal y pimienta.","Sirve con arroz."],
+ limpia:"Una olla."},
+{id:"arrozbifepollo",n:"Arroz con bife de pollo",e:"🍗",c:["facil"],min:30,ap:"Arrocera y sartén",
+ usa:[["arroz"],["pollo"],["aceite"],["ajo"]],
+ ing:["1 taza de arroz","1 1/3 tazas de agua","1 pechuga de pollo (unas 12 oz)","1 cda de aceite de oliva extra virgen","1/2 cdta de ajo picado","1/2 cdta de paprika","Sal y pimienta"],
+ pasos:["Lava el arroz y ponlo en la arrocera con el agua y una pizca de sal. Programa White Rice (Arroz blanco).","Mientras tanto, corta la pechuga a lo largo por la mitad, para tener 2 bifes finos. Sazona con sal, pimienta, paprika y ajo.","Sartén a fuego medio-alto con el aceite. Pon los bifes 4-5 min por lado, hasta que no queden rosados por dentro (165°F si tienen termómetro).","Deja reposar el pollo 3 min en un plato.","Sirve el bife sobre el arroz."],
+ limpia:"La olla de la arrocera y una sartén."},
+{id:"purebifecarne",foto:6545671,n:"Puré con bife de carne",e:"🥩",c:["facil"],min:20,ap:"Sartén y microondas",
+ usa:[["sirloin"],["aceite"],["ajo"],["pure",.5]],
+ ing:["1/2 lb de carne (1 o 2 bifes)","1 cda de aceite de oliva extra virgen","1/2 cdta de ajo picado","Sal y pimienta","1/2 bolsa de puré (unas 2 tazas)"],
+ pasos:["Saca la carne de la nevera 15 min antes. Sécala con papel y sazona con sal y pimienta.","Pon el puré en un bowl, tapa y microondas 3 min. Revuelve y sigue de a 1 min hasta que esté bien caliente (revisa la bolsa). Cierra el resto de la bolsa y guárdala en la nevera.","Sartén bien caliente (fuego medio-alto) con el aceite. Pon el bife 3-4 min por lado si tiene 1 pulgada de grueso (2-3 min si es más fino). Meta: 145°F si tienen termómetro.","Los últimos 30 seg agrega el ajo.","Deja reposar el bife 3 min en un plato. Sirve con el puré."],
+ limpia:"Una sartén y un bowl."},
+{id:"bifehuevos",foto:28292008,n:"Bife de carne con huevos fritos",e:"🍳",c:["facil"],min:20,ap:"Sartén",
+ usa:[["sirloin"],["aceite"],["huevos",2],["arroz"]],
+ ing:["1/2 lb de carne (1 o 2 bifes)","2 cdas de aceite de oliva extra virgen (1 para el bife, 1 para los huevos)","2 huevos","Sal y pimienta","Arroz o puré para acompañar (opcional)"],
+ pasos:["Saca la carne de la nevera 15 min antes. Sécala y sazona con sal y pimienta.","Sartén bien caliente con 1 cda de aceite. Bife 3-4 min por lado (1 pulgada de grueso). Meta: 145°F si tienen termómetro.","Pasa el bife a un plato y déjalo reposar 3 min.","En la misma sartén, a fuego medio, agrega la otra cda de aceite y rompe los huevos. Cocina 2-3 min, hasta que la clara esté firme.","Pon los huevos encima del bife. Sirve con arroz."],
+ limpia:"Una sartén."},
+{id:"tiraspure",n:"Tiras de pollo crujientes con puré",e:"🍗",c:["facil"],min:30,ap:"Air fryer y microondas",
+ usa:[["tiras"],["pure",.5],["ketchup"]],
+ ing:["6 a 8 tiras de pollo congeladas","1/2 bolsa de puré (unas 2 tazas)","Ketchup o mostaza para mojar"],
+ pasos:["Pon las tiras congeladas en la canasta del air fryer, en una sola capa, sin que se amontonen.","Air fryer a 400°F por 19 a 21 min. Si la bolsa dice que las den vuelta, hazlo a la mitad.","Revisa que estén calientes por dentro (165°F si tienen termómetro).","Cuando falten 5 min, pon el puré en un bowl, tapa y microondas 3 min. Revuelve y calienta de a 1 min más si hace falta.","Sirve con ketchup."],
+ limpia:"Un bowl. La canasta casi no se ensucia."},
+{id:"purecarne",n:"Carne molida guisada con puré",e:"🥔",c:["cena"],min:30,ap:"Sartén y microondas",
+ usa:[["molida",.5],["aceite"],["sofrito"],["ajo"],["cebolla"],["tomate"],["pure",.5]],
+ ing:["1/2 lb de carne molida","1 cda de aceite de oliva extra virgen","1 cda de sofrito","1/2 cda de ajo picado","2 cdas de cebolla picada del frasco","1 cda de pasta de tomate","1/2 taza de agua","Sal y pimienta","1/2 bolsa de puré (unas 2 tazas)"],
+ pasos:["Sartén a fuego medio con el aceite. Pon la carne 6-8 min, desmenuzándola, hasta que no quede rosada.","Agrega sofrito, ajo, cebolla y pasta de tomate. Revuelve 2 min.","Agrega 1/2 taza de agua y cocina 5 min, hasta que quede una salsita. Sal y pimienta.","Mientras tanto, pon el puré en un bowl, tapa y microondas 3 min. Revuelve y calienta de a 1 min más si hace falta.","Sirve el puré en el plato y la carne encima."],
+ limpia:"Una sartén y un bowl."},
+{id:"noquis",n:"Ñoquis en una olla con champiñones y crema",e:"🥟",c:["cena"],min:20,ap:"Olla",
+ usa:[["noquis"],["aceite"],["ajo"],["champi",1],["tomate"],["crema"],["parmesano"]],
+ ing:["1/2 paquete de ñoquis (para 2 personas)","1 cda de aceite de oliva extra virgen","1/2 cda de ajo picado","1 paquete de champiñones rebanados (escurridos si son de lata)","1 cda de pasta de tomate","1 taza de agua","1/3 taza de crema para cocinar","Sal y pimienta","Parmesano para servir"],
+ pasos:["Olla a fuego medio con el aceite. Agrega los champiñones 3 min, hasta que suelten el agua.","Agrega el ajo y la pasta de tomate. Revuelve 1 min.","Agrega 1 taza de agua. Cuando hierva, agrega los ñoquis y revuelve.","Cocina 4-6 min, revolviendo seguido, hasta que estén tiernos. Si se seca, agrega 1/4 taza de agua.","Baja el fuego, agrega la crema y calienta 1-2 min. Sal y pimienta.","Sirve con parmesano."],
+ aviso:"Primera vez con ñoquis. Revisen el tiempo que dice el paquete y ajusten.",
+ limpia:"Una olla."},
+{id:"teriyakiarroz",n:"Arroz teriyaki con champiñones y zanahoria",e:"🥢",c:["almuerzo"],min:30,ap:"Arrocera",
+ usa:[["arroz"],["teriyaki"],["zanahoria",.5],["champi",1],["parmesano"]],
+ ing:["1 taza de arroz","1 1/4 tazas de agua","2 cdas de salsa teriyaki","1 taza de zanahorias congeladas","1 paquete de champiñones rebanados (escurridos si son de lata)","Parmesano para servir"],
+ pasos:["Lava el arroz 2-3 veces y escúrrelo.","Ponlo en la arrocera con el agua y el teriyaki. Revuelve.","Agrega encima zanahorias y champiñones. No revuelvas.","Programa White Rice (Arroz blanco).","Deja reposar 5 min, revuelve y sirve con parmesano."],
+ limpia:"Solo la olla de la arrocera."},
+{id:"arrozfrijoles",foto:6544376,n:"Arroz con frijoles negros y sofrito",e:"🍚",c:["almuerzo"],min:30,ap:"Arrocera",
+ usa:[["arroz"],["frijoles"],["sofrito"],["ajo"],["cebolla"]],
+ ing:["1 taza de arroz","3/4 taza de agua","1 lata de frijoles negros (con su líquido)","1 cda de sofrito","1/2 cda de ajo picado","1 cda de cebolla picada del frasco","Sal y pimienta"],
+ pasos:["Lava el arroz y ponlo en la arrocera.","Agrega agua, frijoles con su líquido, sofrito, ajo y cebolla.","Revuelve, agrega sal y pimienta.","Programa White Rice (Arroz blanco).","Reposa 5 min, revuelve y sirve."],
+ limpia:"Una olla y una lata."},
+{id:"arrozsalchicha",n:"Arroz con salchicha italiana",e:"🌭",c:["almuerzo"],min:35,ap:"Arrocera",
+ usa:[["arroz"],["salchicha"],["tomate"],["sofrito"],["ajo"]],
+ ing:["1 taza de arroz","1 1/3 tazas de agua","2 salchichas italianas en rodajas de 1 cm","1 cda de pasta de tomate","1 cda de sofrito","1/2 cdta de ajo picado","1/2 cdta de paprika","Sal y pimienta"],
+ pasos:["Lava el arroz y ponlo en la arrocera con el agua.","Agrega pasta de tomate, sofrito, ajo, paprika, sal y pimienta. Revuelve.","Pon la salchicha encima.","Programa White Rice (Arroz blanco).","Corta una rodaja: no debe estar rosada. Si lo está, cierra y usa Steam 10 min más.","Revuelve y sirve."],
+ limpia:"Una olla."},
+{id:"sushi",n:"Torta de sushi (salmón, camarón y queso crema)",e:"🍣",c:["cena"],min:90,ap:"Arrocera y sartén",
+ usa:[["arroz"],["salmon"],["camaron"],["qcrema"],["vinagre"],["mantequilla"],["soya"]],
+ ing:["1 taza de arroz Calrose","1 taza de líquido: pon 2 cdas de vinagre de arroz en la taza de medir y completa con agua hasta 1 taza","1 pizca de sal y 1 pizca de azúcar","1 paquete de salmón ahumado (2 porciones)","1/2 taza de camarones pelados","1 cda de mantequilla","4 cdas de queso crema","Sal y pimienta","Plástico film y un molde redondo de unos 15 cm (6 pulgadas)","Soya para servir"],
+ pasos:["Lava el arroz 2-3 veces, hasta que el agua salga casi clara. Escurre bien.","Arrocera: el arroz, la taza de agua con vinagre, la pizca de sal y la de azúcar. Revuelve. Programa White Rice (Arroz blanco).","Cuando termine, pásalo a un bowl y deja entibiar 10-15 min.","Sartén a fuego medio con la mantequilla. Camarones 2-3 min por lado, hasta que estén rosados. Sal y pimienta. Deja enfriar.","Forra el molde con plástico film, que sobre por los bordes.","Arma en este orden: salmón cubriendo el fondo, mitad del arroz presionado, 2 cdas de queso crema, los camarones, el resto del arroz, 2 cdas de queso crema.","Cierra con el plástico y presiona con algo plano. Nevera 1 hora como mínimo.","Voltea sobre un plato, quita el molde y el plástico. Sirve con soya."],
+ aviso:"Primera vez. Es el método de mamá: el vinagre se cocina con el arroz. Anoten cómo quedó el arroz para ajustar el agua. Las cantidades son para un molde de 15 cm. Guarda la torta en la nevera y cómela dentro de 24 horas.",
+ limpia:"Se ensucian la arrocera, el bowl y la sartén. Usa el salmón y el camarón solo aquí."},
+{id:"risotto",n:"Risotto Lundberg parmesano en la arrocera",e:"🧀",c:["cena"],min:45,ap:"Arrocera",
+ usa:[["risotto"],["mantequilla"],["parmesano"]],
+ ing:["1 caja de risotto Lundberg (arroz + condimento)","2 1/2 tazas de agua","1 cda de mantequilla","3 cdas de parmesano rallado"],
+ pasos:["Pon en la arrocera el arroz, el condimento, el agua y la mantequilla. Revuelve muy bien para que no queden grumos.","Programa Porridge. Anota la hora de inicio y de fin.","A los 25 min, revisa: el arroz debe estar tierno y sin agua. Si no, cierra y deja 5 min más.","Revuelve, agrega el parmesano y deja reposar 5 min tapado.","Anota cómo quedó: ¿firme, blando, seco? Así ajustamos el agua o el tiempo.","Si no sale bien, plan B en olla (método de la caja): saltea el arroz 2 min en 1 cda de aceite de oliva extra virgen, agrega 2 1/2 tazas de agua y el condimento, y cocina sin tapa a fuego lento 20 min, revolviendo. Termina con la mantequilla y el parmesano."],
+ aviso:"Primera vez en arrocera. Lundberg no tiene método oficial para arrocera: las cantidades son las de la caja para olla. Anoten el tiempo y el resultado.",
+ limpia:"Solo la olla de la arrocera."},
+{id:"fideos",foto:32083398,n:"Fideos cremosos con parmesano y champiñones",e:"🍜",c:["facil"],min:20,ap:"Microondas",
+ usa:[["fideos"],["champi",1],["aceite"],["parmesano"]],
+ ing:["1 taza de fideos secos","2 tazas de agua","1 paquete de champiñones rebanados (escurridos si son de lata)","1 cda de aceite de oliva extra virgen","3 cdas de parmesano rallado","Sal y pimienta"],
+ pasos:["En un bowl grande apto para microondas: fideos, agua y una pizca de sal.","Microondas 8 min. Revuelve y revisa.","Sigue de a 1 min, revolviendo, hasta que estén suaves (unos 2 min más de lo que dice el paquete).","Agrega champiñones, aceite, parmesano y pimienta. Revuelve.","Calienta 1 min más y sirve."],
+ limpia:"Un bowl. Usa uno grande: el agua sube al hervir."},
+{id:"papasaf",n:"Papas al air fryer con paprika y queso",e:"🥔",c:["facil"],min:30,ap:"Air fryer",
+ usa:[["papasam"],["aceite"],["cheddar"],["yogur"]],
+ ing:["10-12 papitas amarillas, cortadas por la mitad","1 cda de aceite de oliva extra virgen","1/2 cdta de paprika","Sal y pimienta","Queso cheddar rallado","Yogur griego para acompañar"],
+ pasos:["Mezcla las papas con el aceite, paprika, sal y pimienta directo en la canasta.","Air fryer a 400°F, 18-20 min, moviendo la canasta a la mitad.","Pincha una papa: el tenedor debe entrar suave.","Agrega el queso y 2 min más.","Sirve con yogur griego."],
+ limpia:"Todo en la canasta."},
+{id:"burrito",foto:5848057,n:"Burritos de huevo con tocino y queso",e:"🌯",c:["extras"],min:15,ap:"Microondas",
+ usa:[["huevos",4],["leche"],["tocino"],["tortillas",.5],["cheddar"]],
+ ing:["4 huevos","4 cdas de leche","4 tiras de tocino","2 tortillas de harina","Queso cheddar","Sal y pimienta"],
+ pasos:["Pon el tocino en un plato entre 2 toallas de papel. Microondas 3-4 min, hasta que esté crujiente.","En una taza grande, bate los huevos con la leche, sal y pimienta.","Microondas 45 seg, revuelve y 30-45 seg más hasta que cuaje.","Calienta las tortillas 15 seg.","Arma: huevo, tocino desmenuzado y queso. Enrolla."],
+ limpia:"Una taza y un plato."},
+{id:"hash",n:"Hash browns crujientes con huevo",e:"🥞",c:["extras"],min:20,ap:"Air fryer y microondas",
+ usa:[["hashb"],["huevos",2],["leche"],["cheddar"]],
+ ing:["4 hash browns congelados","2 huevos","1 cda de leche","Sal, pimienta y paprika","Queso cheddar (opcional)"],
+ pasos:["Pon los hash browns en el air fryer sin precalentar. 400°F, 10-12 min, dándolos vuelta a la mitad.","Bate los huevos con la leche, sal y pimienta en una taza.","Microondas 45 seg, revuelve y 30 seg más.","Sirve el huevo sobre los hash browns con paprika y queso."],
+ limpia:"El air fryer casi no se ensucia."},
+{id:"avena",foto:4071738,n:"Avena con canela y bayas",e:"🫐",c:["extras"],min:10,ap:"Microondas",
+ usa:[["avena"],["leche"],["canela"],["bayas"]],
+ ing:["1 taza de avena","2 tazas de leche","1/2 cdta de canela","1/2 cdta de vainilla","1 taza de bayas congeladas","1 sobre de stevia (opcional)"],
+ pasos:["En un bowl grande, mezcla avena, leche y canela.","Microondas 3 min. Revuelve.","Microondas 2 min más, hasta que espese.","Agrega vainilla y stevia. Revuelve.","Sirve con las bayas encima."],
+ limpia:"Un bowl grande. Si hierve rápido, para y revuelve."},
+{id:"pastelpapa",n:"Pastel de papa con carne y cheddar",e:"🥧",c:["cena"],min:35,ap:"Sartén, microondas y air fryer",
+ usa:[["molida",.5],["aceite"],["sofrito"],["ajo"],["cebolla"],["tomate"],["pure",.5],["cheddar"]],
+ ing:["1/2 lb de carne molida","1 cda de aceite de oliva extra virgen","1 cda de sofrito","1/2 cda de ajo picado","2 cdas de cebolla picada del frasco","1 cda de pasta de tomate","1/2 taza de agua","Sal y pimienta","1/2 bolsa de puré (unas 2 tazas)","1/2 taza de queso cheddar rallado","Un molde o plato hondo apto para air fryer (metal o cerámica)"],
+ pasos:["Sartén a fuego medio con el aceite. Carne 6-8 min, desmenuzándola, hasta que no quede rosada.","Agrega sofrito, ajo, cebolla y pasta de tomate. Revuelve 2 min.","Agrega 1/2 taza de agua y cocina 3-4 min hasta que espese. Sal y pimienta. Pasa la carne al molde.","Calienta el puré en un bowl, tapado, 3 min en el microondas. Revuelve.","Cubre la carne con el puré y pon el cheddar encima.","Air fryer a 375°F por 6-8 min, hasta que el queso se derrita y dore. Deja reposar 5 min antes de comer."],
+ limpia:"Una sartén, un bowl y el molde."},
+{id:"salchichapapas",n:"Salchicha italiana con papas",e:"🌭",c:["facil"],min:35,ap:"Sartén",
+ usa:[["salchicha"],["papasam"],["aceite"],["cebolla"],["ajo"]],
+ ing:["2 salchichas italianas en rodajas de 1 cm","10 papitas amarillas en cubos de 1 cm","1 cda de aceite de oliva extra virgen","2 cdas de cebolla picada del frasco","1/2 cdta de ajo picado","1/2 cdta de paprika","Sal y pimienta"],
+ pasos:["Sartén grande a fuego medio con el aceite. Pon las papas, sal y pimienta. Tapa y cocina 10 min, moviendo cada 2-3 min.","Agrega la salchicha. Cocina sin tapa 8 min, moviendo, hasta que no quede rosada por dentro.","Agrega cebolla, ajo y paprika. Revuelve 2 min.","Pincha una papa: debe estar suave. Sirve."],
+ limpia:"Una sartén."},
+{id:"pizzatortilla",foto:6068717,n:"Pizza de tortilla con carne y cheddar",e:"🍕",c:["facil"],min:25,ap:"Sartén y air fryer",
+ usa:[["molida",.5],["aceite"],["sofrito"],["tomate"],["tortillas",.5],["cheddar"]],
+ ing:["1/2 lb de carne molida","1 cda de aceite de oliva extra virgen","1 cda de sofrito","1 cda de pasta de tomate + 1 cda de agua (para la salsa)","2 tortillas de harina","1/2 taza de queso cheddar rallado","Sal y pimienta"],
+ pasos:["Sartén a fuego medio con el aceite. Carne 6-8 min, desmenuzándola, hasta que no quede rosada. Agrega el sofrito, sal y pimienta.","Mezcla la pasta de tomate con 1 cda de agua. Unta la mitad sobre cada tortilla.","Pon carne y cheddar encima.","Air fryer a 400°F por 4-5 min, de a una, hasta que el queso se derrita y el borde esté crujiente.","Deja reposar 1 min y corta en triángulos."],
+ limpia:"Una sartén. La canasta casi no se ensucia."},
+{id:"hashgratinado",n:"Hash browns gratinados con carne y cheddar",e:"🧀",c:["cena"],min:30,ap:"Sartén y air fryer",
+ usa:[["molida",.5],["aceite"],["sofrito"],["hashb"],["cheddar"]],
+ ing:["1/2 lb de carne molida","1 cda de aceite de oliva extra virgen","1 cda de sofrito","Sal, pimienta y paprika","6 hash browns congelados","1/2 taza de queso cheddar rallado"],
+ pasos:["Pon los hash browns en el air fryer sin precalentar. 400°F, 10 min, dándolos vuelta a la mitad.","Mientras, sartén a fuego medio con el aceite. Carne 6-8 min, desmenuzándola, hasta que no quede rosada. Agrega sofrito, sal, pimienta y paprika.","Pon la carne sobre los hash browns y el cheddar encima.","Air fryer 2 min más, hasta que el queso se derrita."],
+ limpia:"Una sartén."},
+{id:"muslosaf",n:"Muslos de pollo crocantes al air fryer",e:"🍗",c:["facil"],min:30,ap:"Air fryer",
+ usa:[["pollo"],["aceite"],["ajo"]],
+ ing:["3 o 4 muslos de pollo sin hueso y sin piel","1 cda de aceite de oliva extra virgen","1/2 cdta de ajo picado","1 cdta de paprika","Sal y pimienta"],
+ pasos:["Seca los muslos con papel. Mézclalos con el aceite, el ajo, la paprika, sal y pimienta.","Ponlos en la canasta, sin que se toquen. Air fryer a 380°F por 18-22 min, dándolos vuelta a la mitad.","Revisa que no queden rosados por dentro (165°F si tienen termómetro).","Deja reposar 3 min y sirve con arroz o puré."],
+ limpia:"Todo en la canasta."},
+{id:"albondigas",n:"Albóndigas de carne en salsa de tomate",e:"🍅",c:["congelar"],min:40,ap:"Sartén",rinde:"12 albóndigas (3 comidas para 2)",
+ usa:[["molida",1],["huevos",1],["avena"],["ajo"],["aceite"],["sofrito"],["tomate"]],
+ ing:["1 lb de carne molida","1 huevo","1/3 taza de avena (muélela con la mano o déjala entera)","1/2 cdta de ajo picado","1/2 cdta de sal y pimienta","1 cda de aceite de oliva extra virgen","1 cda de sofrito","3 cdas de pasta de tomate","1 1/2 tazas de agua"],
+ pasos:["Mezcla en un bowl la carne, el huevo, la avena, el ajo, sal y pimienta. Haz 12 bolitas.","Sartén grande a fuego medio con el aceite. Dora las bolitas 4-5 min, dándolas vuelta.","Agrega sofrito, pasta de tomate y 1 1/2 tazas de agua. Revuelve con cuidado.","Cuando hierva, baja el fuego, tapa y cocina 15-20 min, hasta que no queden rosadas por dentro (160°F si tienen termómetro).","Come 4 hoy con arroz o fideos.","Para congelar: deja enfriar 30 min, reparte 4 albóndigas con salsa en cada bolsa o recipiente, saca el aire y escribe la fecha. Congelador hasta 3 meses.","Para comer: pasa al refri la noche anterior y calienta en el microondas hasta que hierva por dentro (165°F)."],
+ limpia:"Una sartén y un bowl."},
+{id:"cfeijoada",n:"Feijoada económica: come hoy y congela",e:"🫘",c:["congelar"],min:50,ap:"Olla grande",rinde:"6 porciones (1 comida hoy y 2 para congelar)",
+ usa:[["tocino"],["salchicha"],["molida",.5],["sofrito"],["ajo"],["cebolla"],["frijoles"],["bolsas"]],
+ ing:["8 tiras de tocino en trocitos","4 salchichas italianas en rodajas","1/2 lb de carne molida","2 cdas de sofrito","1 cda de ajo picado","4 cdas de cebolla picada del frasco","4 latas de frijoles negros (con su líquido)","1 taza de agua","Pimienta y sal (probar antes)","Bolsas o recipientes para congelar"],
+ pasos:["Olla grande a fuego medio. Tocino 5 min, hasta que suelte grasa.","Agrega salchicha y carne molida. Dora 8-10 min, desmenuzando la carne, hasta que no quede rosada.","Agrega sofrito, ajo y cebolla. Revuelve 2 min.","Agrega los frijoles con su líquido y 1 taza de agua. Hierve, baja el fuego y cocina 15 min, revolviendo.","Sirve 2 porciones hoy con arroz recién hecho.","Deja enfriar el resto 30-40 min con la olla destapada.","Reparte en 2 recipientes o bolsas (2 porciones cada una), deja 1 dedo de espacio, saca el aire y escribe la fecha. Congelador hasta 3 meses.","Para comer: pasa al refri la noche anterior, calienta en el microondas hasta que hierva y sirve con arroz recién hecho."],
+ limpia:"Una olla grande."},
+{id:"clentejas",n:"Lentejas guisadas: come hoy y congela",e:"🍲",c:["congelar"],min:45,ap:"Olla grande",rinde:"6 porciones (1 comida hoy y 2 para congelar)",
+ usa:[["tocino"],["salchicha"],["sofrito"],["ajo"],["cebolla"],["lentejas"],["zanahoria",1],["bolsas"]],
+ ing:["6 tiras de tocino en trocitos","2 salchichas italianas en rodajas","2 cdas de sofrito","1 cda de ajo picado","4 cdas de cebolla picada del frasco","4 latas de lentejas (con su líquido)","2 tazas de zanahorias congeladas (1 bolsa)","1 taza de agua","Pimienta y sal (probar antes)","Bolsas o recipientes para congelar"],
+ pasos:["Olla grande a fuego medio. Tocino 4-5 min.","Agrega la salchicha y dora 6-8 min, hasta que no quede rosada.","Agrega sofrito, ajo y cebolla. Revuelve 2 min.","Agrega lentejas con su líquido, zanahorias y 1 taza de agua. Hierve, baja el fuego y cocina 15 min.","Sirve 2 porciones hoy.","Deja enfriar el resto 30-40 min.","Reparte en 2 recipientes (2 porciones cada uno), saca el aire, escribe la fecha. Congelador hasta 3 meses.","Para comer: pasa al refri la noche anterior y calienta en el microondas hasta que hierva."],
+ limpia:"Una olla grande."},
+{id:"cbase",n:"Base de carne molida con sofrito",e:"🥩",c:["congelar"],min:30,ap:"Sartén grande",rinde:"4 bolsas (sirven para 4 comidas)",
+ usa:[["molida",2],["aceite"],["sofrito"],["ajo"],["cebolla"],["tomate"],["bolsas"]],
+ ing:["2 lb de carne molida (2 chubs)","2 cdas de aceite de oliva extra virgen","3 cdas de sofrito","1 cda de ajo picado","4 cdas de cebolla picada del frasco","3 cdas de pasta de tomate","1 cdta de paprika","1/2 taza de agua","Sal y pimienta","4 bolsas para congelar"],
+ pasos:["Sartén grande a fuego medio con el aceite. Carne 10-12 min, desmenuzándola, hasta que no quede rosada. Si no cabe, hazlo en 2 tandas.","Agrega sofrito, ajo, cebolla, pasta de tomate y paprika. Revuelve 2 min.","Agrega 1/2 taza de agua y cocina 5 min. Sal y pimienta.","Deja enfriar 30 min.","Reparte en 4 bolsas (unas 1 1/2 tazas cada una). Aplánalas para que se congelen rápido, saca el aire y escribe la fecha. Congelador hasta 3 meses.","Para usar: pasa al refri la noche anterior o descongela en el microondas. Sirve para tacos, arroz con carne, fideos, pizza de tortilla o pastel de papa."],
+ limpia:"Una sartén grande."},
+{id:"cpollo",n:"Pollo desmenuzado sazonado",e:"🍗",c:["congelar"],min:35,ap:"Olla",rinde:"4 bolsas (sirven para 4 comidas)",
+ usa:[["pollo"],["sofrito"],["ajo"],["bolsas"]],
+ ing:["2 pechugas grandes de pollo (unas 1 1/2 lb)","Agua para cubrir","1 cdta de sal","2 cdas de sofrito","1/2 cda de ajo picado","1 cdta de paprika","Pimienta","4 bolsas para congelar"],
+ pasos:["Pon las pechugas en una olla con agua hasta cubrirlas y la sal.","Hierve, baja el fuego, tapa y cocina 15-20 min, hasta que no queden rosadas por dentro (165°F si tienen termómetro).","Sácalas a un plato y desmenúzalas con 2 tenedores. Guarda 1 taza del caldo.","Mezcla el pollo con sofrito, ajo, paprika, pimienta y 1/2 taza del caldo.","Deja enfriar 30 min.","Reparte en 4 bolsas (unas 2 tazas cada una), saca el aire y escribe la fecha. Congelador hasta 3 meses.","Para usar: descongela en el refri o microondas y calienta bien. Sirve para arroz, tacos, burritos o con puré."],
+ limpia:"Una olla."},
+{id:"ravioles",n:"Ravioles de langosta Rana",e:"🦞",c:["facil"],min:15,ap:"Olla",
+ usa:[["ravioles"],["aceite"],["parmesano"]],
+ ing:["1 bandeja de ravioles de langosta Rana (la mitad del paquete, para 2)","4 cuartos de galón de agua (unos 3,8 litros)","Aceite de oliva extra virgen","Parmesano rallado"],
+ pasos:["Pon el agua en una olla grande. Cuando hierva, baja el fuego a un hervor suave.","Agrega los ravioles directo de la bandeja, sin separarlos antes: se separan solos al cocinar.","Cocina 4 min y escurre. Si están congelados, no los descongeles y cocínalos 1 min más.","Sirve con un chorrito de aceite de oliva extra virgen y parmesano rallado."],
+ aviso:"Tiempos del empaque Rana. Revisa la etiqueta de tu paquete por si cambia.",
+ limpia:"Una olla y el colador."},
+{id:"piquemacho",n:"Pique macho",e:"🍟",c:["almuerzo"],min:40,ap:"Sartén, air fryer y olla",rinde:"2 platos grandes",
+ usa:[["sirloin"],["salchicha"],["papasfritas"],["huevos",2],["aceite"],["cebolla"],["ajo"],["ketchup"],["mostaza"]],
+ ing:["1/2 lb de carne en tiras","2 salchichas italianas en rodajas de 1 cm","1/2 bolsa de papas fritas congeladas","2 huevos","1 cda de aceite de oliva extra virgen","2 cdas de cebolla picada del frasco","1/2 cdta de ajo picado","Sal y pimienta","Ketchup y mostaza para servir"],
+ pasos:["Pon las papas fritas en el air fryer a 400°F y sigue el tiempo de la bolsa, moviendo la canasta a la mitad.","Pon los 2 huevos en una olla con agua. Cuando hierva, cocina 10 min y pásalos a agua fría. Pélalos y córtalos en rodajas.","Sartén grande a fuego medio-alto con el aceite. Pon la carne con sal y pimienta 3-4 min, hasta dorar. Pásalo a un plato.","En la misma sartén pon la salchicha 6-8 min, hasta que no quede rosada por dentro.","Agrega la cebolla y el ajo 2 min. Vuelve a poner la carne y mezcla 1 min.","Arma el plato: papas fritas abajo, la carne y la salchicha encima, y los huevos en rodajas.","Sirve con ketchup y mostaza."],
+ aviso:"Versión con lo que tienen en casa: sin tomate fresco ni locoto. Si quieren más sabor, pueden agregar tomate picado.",
+ limpia:"Una sartén, una olla y la canasta del air fryer."},
+{id:"bifepapas",n:"Bife con papas fritas",e:"🥩",c:["cena"],min:25,ap:"Sartén y air fryer",
+ usa:[["sirloin"],["papasfritas"],["aceite"],["ajo"],["ketchup"]],
+ ing:["1/2 lb de carne (1 o 2 bifes)","1/2 bolsa de papas fritas congeladas","1 cda de aceite de oliva extra virgen","1/2 cdta de ajo picado","Sal y pimienta","Ketchup para servir"],
+ pasos:["Saca la carne de la nevera 15 min antes. Sécala con papel y sazona con sal y pimienta.","Pon las papas fritas en el air fryer a 400°F y sigue el tiempo de la bolsa, moviendo la canasta a la mitad.","Sartén bien caliente (fuego medio-alto) con el aceite. Pon el bife 3-4 min por lado si tiene 1 pulgada de grueso (2-3 min si es más fino). Meta: 145°F si tienen termómetro.","Los últimos 30 seg agrega el ajo.","Deja reposar el bife 3 min. Sirve con las papas y ketchup."],
+ limpia:"Una sartén y la canasta del air fryer."},
+{id:"avenacacao",n:"Avena horneada de cacao en taza",e:"🍫",c:["extras"],min:10,ap:"Microondas",
+ usa:[["avena"],["huevos",2],["leche"],["cacao"],["polvo"],["chispas"]],
+ ing:["Por taza (haz 2):","1/2 taza de avena","1 huevo","1/3 taza de leche","1 cda de cacao","1/2 cdta de polvo de hornear","1 cda de chispas de chocolate","1 sobre de stevia"],
+ pasos:["En cada taza, mezcla todo menos las chispas.","Agrega las chispas y revuelve.","Microondas 2 min. Mete un tenedor: si sale mojado, 30 seg más.","Deja enfriar 2 min y come en la misma taza."],
+ limpia:"Se come en la taza donde se cocinó."}
+
+];
+let tab="almuerzo",abierta=null,cocinado=null;
+const vista=document.getElementById("vista"),nav=document.getElementById("nav");
+function cargar(){try{return JSON.parse(localStorage.getItem("ollita2")||"{}")}catch(e){return{}}}
+function guardar(o){try{localStorage.setItem("ollita2",JSON.stringify(o))}catch(e){}}
+const pi=k=>P.find(p=>p.k===k);
+function stock(k){const o=cargar(),p=pi(k);if(k in (o.s||{}))return o.s[k];return p.t==="c"?p.ini:p.h}
+function poner(k,v){const o=cargar();o.s=o.s||{};o.s[k]=v;guardar(o)}
+function fmt(n){const e=Math.floor(n);return n%1===0?String(n):(e?e+" ":"")+"1/2"}
+function falta(r){return r.usa.filter(([k,q])=>{const p=pi(k);return p.t==="c"?stock(k)<q:!stock(k)}).map(([k])=>pi(k).n)}
+function lista(){const out=[];P.forEach(p=>{const v=stock(p.k);if(p.t==="c"&&v<=p.min)out.push({k:p.k,s:p.s,txt:p.n+" (quedan "+fmt(v)+" "+p.u+")"});if(p.t==="h"&&!v)out.push({k:p.k,s:p.s,txt:p.n})});(cargar().extra||[]).forEach((e,i)=>out.push({k:"x:"+i,s:e.s,txt:e.t}));return out}
+function pintaNav(){const n=lista().length;nav.innerHTML="";CATS.forEach(c=>{const b=document.createElement("button");b.className=c.id===tab?"on":"";b.innerHTML=`<b>${c.e}</b>${c.n}${c.id==="super"&&n?`<span class="badge">${n}</span>`:""}`;b.onclick=()=>{tab=c.id;abierta=null;cocinado=null;pinta()};nav.appendChild(b)})}
+function pinta(){
+ pintaNav();vista.scrollTop=0;
+ if(cocinado){pintaCocinado();return}
+ if(abierta){pintaReceta();return}
+ if(tab==="super"){pintaSuper();return}
+ const n=lista().length;
+ const rs=R.filter(r=>r.c.includes(tab));
+ vista.innerHTML=(n?`<button class="banner" id="ban">🛒 Faltan ${n} cosas en la despensa. Toca para ver la lista.</button>`:"")+
+  rs.map(r=>{const f=falta(r);return `<button class="tarjeta" data-id="${r.id}"><div class="emoji">${r.foto?`<img src="${fotoUrl(r.foto,160)}" loading="lazy" onerror="this.replaceWith('${r.e}')">`:r.e}</div><div><h2>${r.n}</h2><span>${r.min} min · ${r.ap}</span>${f.length?`<br><span class="falta">Falta: ${f.join(", ")}</span>`:""}</div></button>`}).join("")+`<div class="pie">${TIP}<br>Fotos de referencia: Pexels.</div>`;
+ const b=document.getElementById("ban");if(b)b.onclick=()=>{tab="super";pinta()};
+ vista.querySelectorAll(".tarjeta").forEach(b=>b.onclick=()=>{abierta=b.dataset.id;pinta()});
+}
+function pintaReceta(){
+ const r=R.find(x=>x.id===abierta),o=cargar(),c=o.c||{},f=falta(r);
+ vista.innerHTML=`<button class="atras" id="atras">← Volver</button>${r.foto?`<img class="foto" src="${fotoUrl(r.foto,700)}" onerror="this.remove()">`:""}<h2 class="titulo">${r.e} ${r.n}</h2>
+ <div class="datos"><span class="dato">⏱️ ${r.min} min</span><span class="dato">🍳 ${r.ap}</span><span class="dato">👥 ${r.rinde||"2 personas"}</span></div>
+ ${f.length?`<div class="estado no">🛒 Te falta: ${f.join(", ")}. Ya está en la lista del súper.</div>`:`<div class="estado ok">✅ Tienes todo para esta receta.</div>`}
+ <h3>Ingredientes</h3><div class="ing">${r.ing.map((x,i)=>`<label><input type="checkbox" data-k="${r.id}-${i}" ${c[r.id+"-"+i]?"checked":""}><span>${x}</span></label>`).join("")}</div>
+ <h3>Pasos</h3><ol class="pasos">${r.pasos.map(p=>`<li><span>${p}</span></li>`).join("")}</ol>
+ ${r.aviso?`<div class="aviso">⚠️ ${r.aviso}</div>`:""}
+ <div class="limpia">🧽 ${r.limpia}</div>
+ <button class="btn" id="coci">✅ ¡Ya la cociné!</button>`;
+ document.getElementById("atras").onclick=()=>{abierta=null;pinta()};
+ vista.querySelectorAll("input").forEach(i=>i.onchange=()=>{const x=cargar();x.c=x.c||{};x.c[i.dataset.k]=i.checked;guardar(x)});
+ document.getElementById("coci").onclick=()=>cocinar(r);
+}
+function cocinar(r){
+ const antes=lista().map(x=>x.k),avisos=[];
+ r.usa.forEach(([k,q])=>{const p=pi(k);if(p.t==="c")poner(k,Math.max(0,stock(k)-q))});
+ lista().forEach(x=>{if(!antes.includes(x.k))avisos.push(x.txt)});
+ cocinado={r,avisos};pinta();
+}
+function pintaCocinado(){
+ const {r,avisos}=cocinado,hs=r.usa.map(([k])=>pi(k)).filter(p=>p.t==="h");
+ vista.innerHTML=`<h2 class="titulo">🎉 ¡Qué rico!</h2><p>Se descontó de la despensa lo que usaron en <b>${r.n}</b>.</p>
+ ${avisos.length?`<div class="estado no">🛒 Se está acabando y ya está en la lista:<br>${avisos.join("<br>")}</div>`:""}
+ <h3>¿Se acabó alguno de estos?</h3><div id="hs">${hs.map(p=>`<button class="chipx ${stock(p.k)?"":"off"}" data-k="${p.k}">${p.n}</button>`).join("")}</div>
+ <p style="color:#8a7a70;font-size:13px">Toca el que se acabó. Se va a la lista del súper.</p>
+ <button class="btn" id="listo">Listo</button>`;
+ vista.querySelectorAll(".chipx").forEach(b=>b.onclick=()=>{poner(b.dataset.k,!stock(b.dataset.k));b.classList.toggle("off");pintaNav()});
+ document.getElementById("listo").onclick=()=>{cocinado=null;abierta=null;pinta()};
+}
+const fotoUrl=(i,w)=>"https://images.pexels.com/photos/"+i+"/pexels-photo-"+i+".jpeg?auto=compress&cs=tinysrgb&w="+w;
+const TIENDAS=[["W","Walmart"],["C","Costco"]];
+function grupos(L){
+ if(!L.length)return '<div class="vacio">No falta nada por ahora 🎉</div>';
+ return TIENDAS.map(([c,n])=>{const g=L.filter(x=>x.s===c);return g.length?`<h3>🏬 ${n} (${g.length})</h3>`+g.map(x=>`<div class="fila"><div class="n">${x.txt}</div><button class="mini" data-k="${x.k}">Ya lo compré</button></div>`).join(""):""}).join("");
+}
+function pintaSuper(){
+ const L=lista();
+ vista.innerHTML=`<h2 class="titulo">🛒 Por comprar</h2>
+ <div class="fila"><input class="inp" id="nuevo" placeholder="Agregar algo que falta..." autocomplete="off"><select class="mini" id="tienda"><option value="W">Walmart</option><option value="C">Costco</option></select><button class="mini" id="add">Agregar</button></div>
+ ${grupos(L)}
+ ${L.length?'<button class="btn" id="comp">📤 Enviar la lista a mamá</button>':""}
+ <h3>Mi despensa</h3>
+ ${P.map(p=>p.t==="c"?`<div class="fila"><div class="n">${p.n}<small>${p.u}</small></div><button class="mini" data-m="${p.k}">−</button><span class="cant">${fmt(stock(p.k))}</span><button class="mini" data-a="${p.k}">+</button></div>`:`<div class="fila"><div class="n">${p.n}</div><button class="mini" data-h="${p.k}">${stock(p.k)?"Hay ✅":"No hay ❌"}</button></div>`).join("")}`;
+ vista.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{const k=b.dataset.k;
+  if(k.startsWith("x:")){const o=cargar();(o.extra=o.extra||[]).splice(+k.slice(2),1);guardar(o)}
+  else{const p=pi(k);poner(p.k,p.t==="c"?Math.max(p.ini,p.min+p.step*2):true)}
+  pinta()});
+ const ad=()=>{const i=document.getElementById("nuevo"),t=i.value.trim();if(!t)return;const o=cargar();(o.extra=o.extra||[]).push({t,s:document.getElementById("tienda").value});guardar(o);pinta()};
+ document.getElementById("add").onclick=ad;
+ document.getElementById("nuevo").onkeydown=e=>{if(e.key==="Enter")ad()};
+ vista.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{const p=pi(b.dataset.m);poner(p.k,Math.max(0,stock(p.k)-p.step));pinta()});
+ vista.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{const p=pi(b.dataset.a);poner(p.k,stock(p.k)+p.step);pinta()});
+ vista.querySelectorAll("[data-h]").forEach(b=>b.onclick=()=>{poner(b.dataset.h,!stock(b.dataset.h));pinta()});
+ const c=document.getElementById("comp");
+ if(c)c.onclick=()=>{const t="Lista del súper (Mamá en la cocina):\n"+TIENDAS.map(([c,n])=>{const g=L.filter(x=>x.s===c);return g.length?"\n"+n+":\n"+g.map(x=>"- "+x.txt).join("\n"):""}).join("");
+  if(navigator.share){navigator.share({title:"Lista del súper",text:t}).catch(()=>{})}
+  else if(navigator.clipboard){navigator.clipboard.writeText(t).then(()=>alert("Lista copiada. Pégala en un mensaje."))}
+  else{alert(t)}};
+}
+pinta();
+</script>
+</body>
+</html>
