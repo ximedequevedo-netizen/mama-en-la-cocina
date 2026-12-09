@@ -17,3 +17,8 @@ b.querySelector("small").style.fontSize="11px";
 b.onclick=()=>{b.textContent="Actualizando...";
 Promise.all([fetch(location.pathname,{cache:"reload"}),fetch("extra.js",{cache:"reload"})]).catch(()=>{}).finally(()=>{location.href=location.pathname+"?v="+Date.now()})};
 h.appendChild(b)})();
+/* Lista del super: boton para desmarcar si en realidad si hay */
+grupos=function(L){
+ if(!L.length)return '<div class="vacio">No falta nada por ahora 🎉</div>';
+ return TIENDAS.map(([c,n])=>{const g=L.filter(x=>x.s===c);return g.length?`<h3>🏬 ${n} (${g.length})</h3>`+g.map(x=>`<div class="fila" style="flex-wrap:wrap"><div class="n">${x.txt}</div><button class="mini" data-k="${x.k}">Compré</button><button class="mini" data-k="${x.k}" style="background:#fde4df">✕ Sí hay</button></div>`).join(""):""}).join("");
+};
