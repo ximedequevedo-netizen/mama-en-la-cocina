@@ -22,3 +22,28 @@ grupos=function(L){
  if(!L.length)return '<div class="vacio">No falta nada por ahora 🎉</div>';
  return TIENDAS.map(([c,n])=>{const g=L.filter(x=>x.s===c);return g.length?`<h3>🏬 ${n} (${g.length})</h3>`+g.map(x=>`<div class="fila" style="flex-wrap:wrap"><div class="n">${x.txt}</div><button class="mini" data-k="${x.k}">Compré</button><button class="mini" data-k="${x.k}" style="background:#fde4df">✕ Sí hay</button></div>`).join(""):""}).join("");
 };
+/* Despensa: dos botones Hay / No hay, y la pantalla no salta arriba */
+(function(){
+const ps=pintaSuper;
+pintaSuper=function(){
+ ps();
+ vista.querySelectorAll("button[data-h]").forEach(old=>{
+  const k=old.dataset.h,val=!!stock(k),row=old.parentElement;
+  row.style.flexWrap="wrap";
+  const nm=row.querySelector(".n");if(nm)nm.style.flexBasis="100%";
+  const mk=(v,t)=>{const b=document.createElement("button");b.setAttribute("data-set",k);b.textContent=t;
+   const on=(val===v);
+   b.style.cssText="flex:1;border-radius:12px;padding:10px 0;font:inherit;font-size:15px;"+(on?(v?"background:#e4f4e8;color:#1d6b3a;border:2px solid #1d6b3a;font-weight:700;":"background:#fde4df;color:#c4432b;border:2px solid #c4432b;font-weight:700;"):"background:#fff;color:#8a7a70;border:1px solid #e6dccf;");
+   b.onclick=()=>{poner(k,v);pinta()};return b};
+  row.replaceChild(mk(true,"✓ Hay"),old);
+  row.appendChild(mk(false,"✕ No hay"));
+ });
+};
+const pp=pinta;let antesSuper=false;
+pinta=function(){
+ const keep=(antesSuper&&tab==="super"&&!abierta&&!cocinado)?vista.scrollTop:0;
+ pp();
+ antesSuper=(tab==="super"&&!abierta&&!cocinado);
+ if(keep)vista.scrollTop=keep;
+};
+})();
