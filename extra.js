@@ -7,8 +7,8 @@ R.push({id:"paella",n:"Paella Vigo en la arrocera (con camarones si quieren)",e:
  pasos:["Pon en la arrocera la bolsa de arroz amarillo y las 3 tazas de agua. Revuelve.","Programa White Rice (Arroz blanco).","Mientras tanto, si quieres camarones: sartén a fuego medio con el aceite. Camarones y ajo 2-3 min por lado, hasta que estén rosados. Sal y pimienta.","Cuando termine el arroz, abre la lata y échala toda en la arrocera, con su líquido. Revuelve suave.","Tapa y deja 5 min para que se caliente.","Sirve con los camarones encima y limón. Come 2 porciones hoy.","Lo que sobre no lo dejes afuera más de 2 horas. Repártelo en recipientes o bolsas chatas, 2 porciones en cada una: así se enfría más rápido.","Deja enfriar unos 30 min, saca el aire de las bolsas, escribe la fecha y al congelador. Dura hasta 2 meses.","Para comer: pasa al refri la noche anterior, o ponlo directo al microondas, tapado y con un chorrito de agua. Revuelve a la mitad y caliéntalo hasta que esté bien caliente por dentro (165°F si tienen termómetro)."],
  aviso:"El arroz va solo en la arrocera, con la cantidad de agua que dice la caja (3 tazas para la bolsa de 12 oz). Anoten cómo quedó el arroz para ajustar el agua. La lata ya viene cocida: solo hay que calentarla. Contiene mariscos, pescado y soya. Si no van a comer lo que sobra en 1 o 2 días, congélenlo.",
  limpia:"La olla de la arrocera (y una sartén si hacen camarones)."});
-/* Se acabaron: van a comprar */
-["tocino","papa","papasfritas"].forEach(k=>{pi(k).h=false});
+/* Compras del 09/12: tocino, papas y papas fritas ya hay */
+["tocino","papa","papasfritas"].forEach(k=>{pi(k).h=true});
 /* Boton Actualizar */
 (function(){const h=document.querySelector("header");if(!h)return;
 const b=document.createElement("button");b.id="btnAct";b.innerHTML="🔄<br><small>Actualizar</small>";
