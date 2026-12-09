@@ -7,3 +7,5 @@ R.push({id:"paella",n:"Paella Vigo en la arrocera (con camarones si quieren)",e:
  pasos:["Pon en la arrocera la bolsa de arroz amarillo y las 3 tazas de agua. Revuelve.","Programa White Rice (Arroz blanco).","Mientras tanto, si quieres camarones: sartén a fuego medio con el aceite. Camarones y ajo 2-3 min por lado, hasta que estén rosados. Sal y pimienta.","Cuando termine el arroz, abre la lata y échala toda en la arrocera, con su líquido. Revuelve suave.","Tapa y deja 5 min para que se caliente.","Sirve con los camarones encima y limón."],
  aviso:"El arroz va solo en la arrocera, con la cantidad de agua que dice la caja (3 tazas para la bolsa de 12 oz). Anoten cómo quedó el arroz para ajustar el agua. La lata ya viene cocida: solo hay que calentarla. Contiene mariscos, pescado y soya.",
  limpia:"La olla de la arrocera (y una sartén si hacen camarones)."});
+/* Se acabaron: van a comprar */
+["tocino","papa","papasfritas"].forEach(k=>{pi(k).h=false});
