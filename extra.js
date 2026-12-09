@@ -9,3 +9,11 @@ R.push({id:"paella",n:"Paella Vigo en la arrocera (con camarones si quieren)",e:
  limpia:"La olla de la arrocera (y una sartén si hacen camarones)."});
 /* Se acabaron: van a comprar */
 ["tocino","papa","papasfritas"].forEach(k=>{pi(k).h=false});
+/* Boton Actualizar */
+(function(){const h=document.querySelector("header");if(!h)return;
+const b=document.createElement("button");b.id="btnAct";b.innerHTML="🔄<br><small>Actualizar</small>";
+b.style.cssText="margin-left:auto;border:0;background:rgba(255,255,255,.22);color:#fff;font:inherit;font-size:20px;line-height:1.1;border-radius:14px;padding:6px 10px;text-align:center";
+b.querySelector("small").style.fontSize="11px";
+b.onclick=()=>{b.textContent="Actualizando...";
+Promise.all([fetch(location.pathname,{cache:"reload"}),fetch("extra.js",{cache:"reload"})]).catch(()=>{}).finally(()=>{location.href=location.pathname+"?v="+Date.now()})};
+h.appendChild(b)})();
