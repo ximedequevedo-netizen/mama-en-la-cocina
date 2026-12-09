@@ -1,9 +1,9 @@
 /* Agregados: tienda Whole Foods y recetas nuevas */
 TIENDAS.push(["H","Whole Foods"]);
 P.push({k:"paella",s:"H",n:"Paella Vigo (cajas)",t:"c",u:"cajas",ini:2,min:0,step:1});
-R.push({id:"paella",n:"Paella Vigo (arroz amarillo con mariscos)",e:"🥘",c:["almuerzo"],min:35,ap:"Olla con tapa",rinde:"Caja familiar: unas 6 porciones (les sobra para otra comida)",
+R.push({id:"paella",n:"Paella Vigo en la arrocera (con camarones si quieren)",e:"🥘",c:["almuerzo"],min:40,ap:"Arrocera y sartén",rinde:"Caja familiar: unas 6 porciones (les sobra para otra comida)",
  usa:[["paella",1]],
- ing:["1 caja de paella Vigo (trae la bolsa de arroz amarillo y la lata de mariscos con calamar y mejillones)","3 tazas de agua (caja familiar de 19 oz)","Limón y arvejas para servir (opcional)"],
- pasos:["En una olla poco honda con tapa que cierre bien, hierve 3 tazas de agua.","Agrega la lata de mariscos con todo su líquido y la bolsa de arroz. Cuando vuelva a hervir, revuelve 1 min.","Tapa bien, baja el fuego al mínimo y cocina 20 a 25 min sin destapar.","Apaga, revuelve y sirve en la misma olla. Si quieres, con limón."],
- aviso:"Agua y tiempo son los de la caja Vigo familiar (bolsa de arroz de 12 oz + lata de mariscos de 7 oz): 3 tazas de agua, y no destapar mientras cocina. Contiene mariscos, pescado y soya. Lo que sobre, al refri apenas se enfríe y se come dentro de 2 días.",
- limpia:"Una olla."});
+ ing:["1 caja de paella Vigo (bolsa de arroz amarillo de 12 oz + lata de mariscos de 7 oz)","3 tazas de agua","Para los camarones (opcional): 1/2 taza de camarones pelados, 1 cda de aceite de oliva extra virgen, 1/2 cdta de ajo picado, sal y pimienta","Limón para servir (opcional)"],
+ pasos:["Pon en la arrocera la bolsa de arroz amarillo y las 3 tazas de agua. Revuelve.","Programa White Rice (Arroz blanco).","Mientras tanto, si quieres camarones: sartén a fuego medio con el aceite. Camarones y ajo 2-3 min por lado, hasta que estén rosados. Sal y pimienta.","Cuando termine el arroz, abre la lata y échala toda en la arrocera, con su líquido. Revuelve suave.","Tapa y deja 5 min para que se caliente.","Sirve con los camarones encima y limón."],
+ aviso:"El arroz va solo en la arrocera, con la cantidad de agua que dice la caja (3 tazas para la bolsa de 12 oz). Anoten cómo quedó el arroz para ajustar el agua. La lata ya viene cocida: solo hay que calentarla. Contiene mariscos, pescado y soya.",
+ limpia:"La olla de la arrocera (y una sartén si hacen camarones)."});
