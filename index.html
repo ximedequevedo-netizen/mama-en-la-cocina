@@ -382,7 +382,7 @@ function grupos(L){
 function pintaSuper(){
  const L=lista();
  vista.innerHTML=`<h2 class="titulo">🛒 Por comprar</h2>
- <div class="fila"><input class="inp" id="nuevo" placeholder="Agregar algo que falta..." autocomplete="off"><select class="mini" id="tienda"><option value="W">Walmart</option><option value="C">Costco</option></select><button class="mini" id="add">Agregar</button></div>
+ <div class="fila"><input class="inp" id="nuevo" placeholder="Agregar algo que falta..." autocomplete="off"><select class="mini" id="tienda">${TIENDAS.map(([c,n])=>`<option value="${c}">${n}</option>`).join("")}</select><button class="mini" id="add">Agregar</button></div>
  ${grupos(L)}
  ${L.length?'<button class="btn" id="comp">📤 Enviar la lista a mamá</button>':""}
  <h3>Mi despensa</h3>
@@ -403,7 +403,8 @@ function pintaSuper(){
   else if(navigator.clipboard){navigator.clipboard.writeText(t).then(()=>alert("Lista copiada. Pégala en un mensaje."))}
   else{alert(t)}};
 }
-pinta();
 </script>
+<script src="extra.js"></script>
+<script>pinta();</script>
 </body>
 </html>
