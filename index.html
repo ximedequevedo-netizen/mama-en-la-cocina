@@ -24,7 +24,7 @@ header p{margin:0;font-size:13px;opacity:.9}
 .tarjeta{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:0;background:#fff;border-radius:20px;padding:14px;margin-bottom:12px;box-shadow:0 2px 8px rgba(120,60,30,.1);font:inherit;color:inherit}
 .emoji{flex:none;width:54px;height:54px;border-radius:16px;background:#ffe9c7;display:flex;align-items:center;justify-content:center;font-size:30px}
 .emoji img{width:100%;height:100%;object-fit:cover;border-radius:16px}
-.foto{width:100%;height:190px;object-fit:cover;border-radius:18px;margin-bottom:12px}
+.foto{width:100%;height:190px;object-fit:cover;object-position:center 48%;border-radius:18px;margin-bottom:12px;background:#eee5d9}
 .tarjeta h2{margin:0 0 4px;font-size:17px;line-height:1.2}
 .tarjeta span{font-size:13px;color:var(--gris)}
 .tarjeta .falta{color:var(--rojo2);font-weight:600}
@@ -62,6 +62,28 @@ h3{margin:20px 0 8px;font-size:16px;color:var(--rojo2)}
 .inp{flex:1;border:0;font:inherit;font-size:16px;background:transparent;outline:none;min-width:0}
 .pie{text-align:center;color:var(--gris);font-size:13px;padding:14px 0 6px}
 .vacio{text-align:center;color:var(--gris);padding:24px 0}
+/* Primera propuesta visual: cálida, legible y pensada para móvil. */
+:root{--rojo:#bd4d35;--rojo2:#963b29;--crema:#f8f2e8;--amarillo:#e8b754;--texto:#263b2f;--gris:#77776e;--verde:#356d4f}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--crema);color:var(--texto)}
+header{background:var(--crema);color:var(--texto);padding:calc(env(safe-area-inset-top) + 18px) 20px 16px;border-radius:0;border-bottom:1px solid #e9dfd0}
+header svg{width:46px;height:46px}header h1{font-family:Georgia,"Times New Roman",serif;font-size:25px;letter-spacing:-.5px}header p{color:var(--gris);font-size:12px;margin-top:3px}
+#btnAct{color:var(--verde)!important;background:#e9f0e7!important}
+#vista{padding:18px 16px 26px;max-width:760px;width:100%;margin:0 auto}#app{min-height:100dvh}
+.tarjeta{border:1px solid #eee5d9;background:#fffdf9;border-radius:18px;padding:11px;margin-bottom:10px;box-shadow:0 4px 14px rgba(59,47,34,.055);transition:transform .16s ease,box-shadow .16s ease}
+.tarjeta:active{transform:scale(.985)}.emoji{width:76px;height:72px;border-radius:13px;background:linear-gradient(145deg,#f1dfc2,#f7e9d5);font-size:32px;overflow:hidden}.emoji img{border-radius:13px;filter:saturate(.92)}
+.tarjeta h2{font-family:Georgia,"Times New Roman",serif;font-size:18px;line-height:1.16;color:var(--texto)}.tarjeta span{font-size:12px;color:var(--gris)}.tarjeta .falta{display:inline-block;margin-top:5px;color:var(--rojo2);font-size:12px}
+nav{border-top:1px solid #eee5d9;padding:7px 4px calc(env(safe-area-inset-bottom) + 7px);box-shadow:0 -5px 18px rgba(59,47,34,.06)}nav button{font-size:11px;gap:3px}nav button b{font-size:22px}nav button.on{color:var(--verde)}
+.atras{background:#e9e0d3;color:var(--texto)}.titulo{font-family:Georgia,"Times New Roman",serif;font-size:29px}h3{color:var(--verde);font-size:15px;letter-spacing:.01em}.dato{background:#fffdf9}.banner{background:#e9f0e7;color:#315b40}.btn{background:var(--verde);border-radius:14px}.btn.sec{background:#e9e0d3;color:var(--texto)}.limpia{background:#e9f0e7;color:#315b40}.pie{line-height:1.65}
+.inicio{padding:18px 4px 15px}.inicio-kicker{margin:0 0 7px;color:var(--rojo);font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.inicio h2{font-family:Georgia,"Times New Roman",serif;font-size:32px;line-height:1.04;letter-spacing:-.7px;margin:0;color:var(--texto)}.inicio p{margin:9px 0 16px;color:var(--gris);font-size:14px;line-height:1.5}
+.busqueda{display:flex;align-items:center;gap:10px;background:#fffdf9;border:1px solid #e8dfd3;border-radius:15px;padding:0 14px;margin:0 0 18px;height:50px;box-shadow:0 3px 10px rgba(59,47,34,.04)}.busqueda span{font-size:18px}.busqueda input{width:100%;border:0;outline:none;background:transparent;color:var(--texto);font:inherit;font-size:15px}.busqueda input::placeholder{color:#969087}
+.resultado-vacio{display:none;text-align:center;background:#fffdf9;border:1px solid #eee5d9;border-radius:16px;padding:24px;color:var(--gris);line-height:1.5;margin:8px 0 18px}.seccion-etiqueta{font-size:11px;color:var(--gris);font-weight:800;text-transform:uppercase;letter-spacing:.12em;margin:10px 3px}
+@media(min-width:640px){#vista{padding:28px 26px 36px}.inicio{padding:22px 4px}.inicio h2{font-size:38px}.tarjeta{padding:13px}.emoji{width:94px;height:82px}.tarjeta h2{font-size:19px}}
+@media(prefers-reduced-motion:reduce){.tarjeta{transition:none}}
+nav{overflow-x:auto;scrollbar-width:none;flex:none}nav::-webkit-scrollbar{display:none}nav button{flex:0 0 70px;min-width:70px;scroll-snap-align:center}nav{scroll-snap-type:x proximity}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px}.filters select,.filters label{height:42px;border:1px solid #e8dfd3;border-radius:12px;background:#fffdf9;color:var(--texto);font:inherit;font-size:13px;padding:0 10px}.filters label{display:flex;align-items:center;gap:8px}.filters input{accent-color:var(--verde);width:18px;height:18px}
+.alergenos{background:#fff3cd;color:#604d20;border-radius:14px;padding:12px;margin-top:14px;font-size:14px;line-height:1.45}.foto-credit{font-size:12px;color:var(--gris);margin:-5px 0 12px}.foto-credit a{color:var(--verde)}
+.destacada{display:flex;align-items:center;gap:14px;width:100%;margin:0 0 18px;padding:12px;border:1px solid #e7dcc9;border-radius:18px;background:#efe6d7;color:var(--texto);text-align:left;font:inherit}.destacada img,.destacada .destacada-emoji{width:82px;height:82px;border-radius:13px;object-fit:cover;flex:none}.destacada .destacada-emoji{display:grid;place-items:center;background:#f7e9d5;font-size:34px}.destacada small{display:block;color:var(--rojo2);font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.destacada strong{display:block;margin:4px 0;font-family:Georgia,"Times New Roman",serif;font-size:17px}.destacada span{font-size:12px;color:var(--gris)}
+.tarjeta[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -85,7 +107,7 @@ h3{margin:20px 0 8px;font-size:16px;color:var(--rojo2)}
 
 <script>
 const TIP="Sofrito = la base de cocina con cilantro del frasco. Cuchara = cucharada sopera. Taza = taza de medir. Aceite = aceite de oliva extra virgen.";
-const CATS=[{id:"almuerzo",n:"Almuerzo",e:"🍽️"},{id:"cena",n:"Cena",e:"🌙"},{id:"facil",n:"Fácil",e:"⚡"},{id:"congelar",n:"Congelar",e:"❄️"},{id:"extras",n:"Extras",e:"🍰"},{id:"super",n:"Súper",e:"🛒"}];
+const CATS=[{id:"almuerzo",n:"Almuerzo",e:"🍽️"},{id:"cena",n:"Cena",e:"🌙"},{id:"facil",n:"Fácil",e:"⚡"},{id:"desayuno",n:"Desayuno",e:"☀️"},{id:"congelar",n:"Congelar",e:"❄️"},{id:"extras",n:"Extras",e:"🍰"},{id:"super",n:"Súper",e:"🛒"}];
 /* DESPENSA: t "c" = se cuenta (baja al cocinar). t "h" = hay / no hay (lo marcan ellos). s: W Walmart, C Costco */
 const P=[
  {k:"champi",s:"W",n:"Champiñones",t:"c",u:"paquetes",ini:2,min:1,step:1},
@@ -130,12 +152,12 @@ const R=[
  ing:["1/2 lb de carne en tiras finas","1 cda de aceite de oliva extra virgen","2 cdas de cebolla picada del frasco","1/2 cda de ajo picado","1 paquete de champiñones rebanados (escurridos si son de lata)","1 cda de ketchup","1 cdta de mostaza","1/2 taza de crema para cocinar (heavy cream)","Sal y pimienta","Arroz para acompañar"],
  pasos:["Sazona la carne con sal y pimienta.","Sartén a fuego medio-alto con el aceite. Carne en tiras: 3-4 min, hasta dorar por fuera.","Agrega la cebolla y el ajo. Revuelve 2 min.","Agrega champiñones, ketchup y mostaza. Revuelve 2 min.","Baja el fuego. Agrega la crema y calienta 2-3 min, sin hervir fuerte.","Prueba la sal y sirve sobre arroz."],
  limpia:"Una sartén."},
-{id:"arrozpollo",foto:34683317,n:"Arroz con pollo y champiñones",e:"🍚",c:["almuerzo"],min:40,ap:"Arrocera",
+{id:"arrozpollo",foto:40987135,n:"Arroz con pollo y champiñones",e:"🍚",c:["almuerzo"],min:40,ap:"Arrocera",
  usa:[["arroz"],["pollo"],["champi",1],["sofrito"],["ajo"]],
  ing:["1 taza de arroz","1 1/3 tazas de agua","1 pechuga pequeña de pollo en cubos de 2 cm","1 paquete de champiñones rebanados (escurridos si son de lata)","1 cda de sofrito","1/2 cdta de ajo picado","1/2 cdta de paprika","Sal y pimienta"],
  pasos:["Lava el arroz y ponlo en la arrocera con el agua.","Mezcla el pollo con sal, pimienta y paprika.","Agrega sofrito, ajo y pollo sobre el arroz. Champiñones arriba.","Programa White Rice (Arroz blanco).","Corta un cubo de pollo: debe estar blanco por dentro. Si no, usa Steam 10 min más.","Revuelve y sirve."],
  limpia:"Solo la olla de la arrocera."},
-{id:"pollogui",foto:34822475,n:"Pollo guisado con papa y zanahoria",e:"🥔",c:["almuerzo"],min:35,ap:"Olla",
+{id:"pollogui",foto:35156472,n:"Pollo guisado con papa y zanahoria",e:"🥔",c:["almuerzo"],min:35,ap:"Olla",
  usa:[["pollo"],["aceite"],["sofrito"],["ajo"],["cebolla"],["papa"],["zanahoria",.5],["tomate"]],
  ing:["1 pechuga de pollo en cubos de 2 cm","1 cda de aceite de oliva extra virgen","1 cda de sofrito","1/2 cda de ajo picado","2 cdas de cebolla picada del frasco","1 papa mediana en cubos de 2 cm","1 taza de zanahorias congeladas (media bolsa)","1 cda de pasta de tomate","1 taza de agua","1/2 cdta de paprika","Sal y pimienta"],
  pasos:["Olla a fuego medio con el aceite. Pon el pollo 5 min, moviéndolo.","Agrega sofrito, ajo, cebolla y paprika. Revuelve 2 min.","Agrega papa, zanahoria, pasta de tomate y 1 taza de agua. Revuelve.","Cuando hierva, tapa y baja el fuego. Cocina 20 min.","Pincha una papa: debe estar suave. Prueba la sal y sirve."],
@@ -145,22 +167,22 @@ const R=[
  ing:["1 pechuga de pollo en cubos de 2 cm","1 cda de aceite de oliva extra virgen","3 cdas de salsa teriyaki","1 cda de salsa de soya","1 taza de zanahorias congeladas (media bolsa)","1 paquete de champiñones rebanados (escurridos si son de lata)","1/4 taza de agua","Arroz para acompañar"],
  pasos:["Sartén a fuego medio-alto con el aceite. Pollo 6-8 min, hasta que no quede rosado.","Agrega zanahorias y champiñones. Revuelve 3 min.","Agrega teriyaki, soya y 1/4 taza de agua.","Cocina 3-4 min, hasta que la salsa espese un poco.","Sirve sobre arroz."],
  limpia:"Una sartén."},
-{id:"arrozcarne",foto:34683317,n:"Arroz con carne molida y cheddar",e:"🥘",c:["almuerzo"],min:40,ap:"Olla",
+{id:"arrozcarne",foto:32558899,n:"Arroz con carne molida y cheddar",e:"🥘",c:["almuerzo"],min:40,ap:"Olla",
  usa:[["molida",.5],["aceite"],["sofrito"],["ajo"],["cebolla"],["tomate"],["arroz"],["cheddar"]],
  ing:["1/2 lb de carne molida","1 cda de aceite de oliva extra virgen","1 cda de sofrito","1/2 cda de ajo picado","2 cdas de cebolla picada del frasco","1 cda de pasta de tomate","1 taza de arroz","1 1/3 tazas de agua","1/2 cdta de paprika","Sal y pimienta","Queso cheddar rallado"],
  pasos:["Olla con tapa a fuego medio con el aceite.","Pon la carne 6-8 min, desmenuzándola, hasta que no quede rosada.","Agrega sofrito, ajo, cebolla, pasta de tomate y paprika. Revuelve 2 min.","Agrega el arroz (lavado y escurrido) y el agua. Sal y pimienta. Revuelve.","Cuando hierva, baja el fuego al mínimo, tapa y cocina 20 min sin destapar.","Apaga y deja tapado 10 min. Revuelve, agrega el cheddar y sirve."],
  limpia:"Una olla."},
-{id:"fideocarne",foto:31637793,n:"Fideo con carne molida",e:"🍝",c:["almuerzo"],min:30,ap:"Olla",
+{id:"fideocarne",foto:9304087,n:"Fideo con carne molida",e:"🍝",c:["almuerzo"],min:30,ap:"Olla",
  usa:[["molida",.5],["aceite"],["sofrito"],["ajo"],["cebolla"],["tomate"],["fideos"]],
  ing:["1/2 lb de carne molida","1 cda de aceite de oliva extra virgen","1 cda de sofrito","1/2 cda de ajo picado","2 cdas de cebolla picada del frasco","1 cda de pasta de tomate","2 tazas de agua","1 taza de fideos secos (cortos, o spaghetti partido)","Sal y pimienta","Parmesano para servir"],
  pasos:["Olla a fuego medio con el aceite. Pon la carne 6-8 min, desmenuzándola, hasta que no quede rosada.","Agrega sofrito, ajo, cebolla y pasta de tomate. Revuelve 2 min.","Agrega 2 tazas de agua. Cuando hierva, agrega los fideos y revuelve.","Cocina sin tapa el tiempo que dice el paquete, revolviendo seguido. Si se seca, agrega 1/4 taza de agua.","Cuando los fideos estén tiernos y quede poca salsa, apaga. Sal y pimienta.","Sirve con parmesano."],
  limpia:"Una olla."},
-{id:"tacos",foto:18574183,n:"Tacos de carne molida",e:"🌮",c:["cena"],min:25,ap:"Sartén",
+{id:"tacos",foto:3264572,n:"Tacos de carne molida",e:"🌮",c:["cena"],min:25,ap:"Sartén",
  usa:[["molida",.5],["sofrito"],["ajo"],["cebolla"],["tomate"],["tortillas",.5],["cheddar"]],
  ing:["1/2 lb de carne molida","1 cda de sofrito","1/2 cda de ajo picado","2 cdas de cebolla picada del frasco","1 cda de pasta de tomate","1/2 cdta de paprika","1/4 taza de agua","Sal y pimienta","4 tortillas de harina","Queso cheddar rallado","Yogur griego (opcional)"],
  pasos:["Sartén a fuego medio. Pon la carne 6-8 min, desmenuzándola, hasta que no quede rosada.","Agrega sofrito, ajo, cebolla, pasta de tomate y paprika. Revuelve 2 min.","Agrega 1/4 taza de agua y cocina 3-4 min, hasta que espese. Sal y pimienta.","Calienta las tortillas 15 seg en el microondas.","Rellena con la carne, el queso y una cucharada de yogur."],
  limpia:"Una sartén."},
-{id:"picadillo",n:"Picadillo de carne con papa y zanahoria",e:"🥕",c:["almuerzo"],min:35,ap:"Olla",
+{id:"picadillo",foto:13994283,n:"Picadillo de carne con papa y zanahoria",e:"🥕",c:["almuerzo"],min:35,ap:"Olla",
  usa:[["molida",.5],["sofrito"],["ajo"],["cebolla"],["tomate"],["papa"],["zanahoria",.5],["arroz"]],
  ing:["1/2 lb de carne molida","1 cda de sofrito","1/2 cda de ajo picado","2 cdas de cebolla picada del frasco","1 cda de pasta de tomate","1 papa mediana en cubos de 1 cm","1 taza de zanahorias congeladas (media bolsa)","1 taza de agua","Sal y pimienta","Arroz para acompañar"],
  pasos:["Olla a fuego medio. Pon la carne 6-8 min, desmenuzándola, hasta que no quede rosada.","Agrega sofrito, ajo, cebolla y pasta de tomate. Revuelve 2 min.","Agrega la papa, la zanahoria y 1 taza de agua.","Cuando hierva, tapa, baja el fuego y cocina 15-20 min, hasta que la papa esté suave.","Si queda con mucho caldo, destapa y cocina 3 min más. Sal y pimienta.","Sirve con arroz."],
@@ -170,12 +192,12 @@ const R=[
  ing:["1 taza de arroz","1 1/3 tazas de agua","1 pechuga de pollo (unas 12 oz)","1 cda de aceite de oliva extra virgen","1/2 cdta de ajo picado","1/2 cdta de paprika","Sal y pimienta"],
  pasos:["Lava el arroz y ponlo en la arrocera con el agua y una pizca de sal. Programa White Rice (Arroz blanco).","Mientras tanto, corta la pechuga a lo largo por la mitad, para tener 2 bifes finos. Sazona con sal, pimienta, paprika y ajo.","Sartén a fuego medio-alto con el aceite. Pon los bifes 4-5 min por lado, hasta que no queden rosados por dentro (165°F si tienen termómetro).","Deja reposar el pollo 3 min en un plato.","Sirve el bife sobre el arroz."],
  limpia:"La olla de la arrocera y una sartén."},
-{id:"purebifecarne",foto:6545671,n:"Puré con bife de carne",e:"🥩",c:["facil"],min:20,ap:"Sartén y microondas",
+{id:"purebifecarne",foto:5019630,n:"Puré con bife de carne",e:"🥩",c:["facil"],min:20,ap:"Sartén y microondas",
  usa:[["sirloin"],["aceite"],["ajo"],["pure",.5]],
  ing:["1/2 lb de carne (1 o 2 bifes)","1 cda de aceite de oliva extra virgen","1/2 cdta de ajo picado","Sal y pimienta","1/2 bolsa de puré (unas 2 tazas)"],
  pasos:["Saca la carne de la nevera 15 min antes. Sécala con papel y sazona con sal y pimienta.","Pon el puré en un bowl, tapa y microondas 3 min. Revuelve y sigue de a 1 min hasta que esté bien caliente (revisa la bolsa). Cierra el resto de la bolsa y guárdala en la nevera.","Sartén bien caliente (fuego medio-alto) con el aceite. Pon el bife 3-4 min por lado si tiene 1 pulgada de grueso (2-3 min si es más fino). Meta: 145°F si tienen termómetro.","Los últimos 30 seg agrega el ajo.","Deja reposar el bife 3 min en un plato. Sirve con el puré."],
  limpia:"Una sartén y un bowl."},
-{id:"bifehuevos",foto:28292008,n:"Bife de carne con huevos fritos",e:"🍳",c:["facil"],min:20,ap:"Sartén",
+{id:"bifehuevos",foto:37120571,n:"Bife de carne con huevos fritos",e:"🍳",c:["facil"],min:20,ap:"Sartén",
  usa:[["sirloin"],["aceite"],["huevos",2],["arroz"]],
  ing:["1/2 lb de carne (1 o 2 bifes)","2 cdas de aceite de oliva extra virgen (1 para el bife, 1 para los huevos)","2 huevos","Sal y pimienta","Arroz o puré para acompañar (opcional)"],
  pasos:["Saca la carne de la nevera 15 min antes. Sécala y sazona con sal y pimienta.","Sartén bien caliente con 1 cda de aceite. Bife 3-4 min por lado (1 pulgada de grueso). Meta: 145°F si tienen termómetro.","Pasa el bife a un plato y déjalo reposar 3 min.","En la misma sartén, a fuego medio, agrega la otra cda de aceite y rompe los huevos. Cocina 2-3 min, hasta que la clara esté firme.","Pon los huevos encima del bife. Sirve con arroz."],
@@ -201,7 +223,7 @@ const R=[
  ing:["1 taza de arroz","1 1/4 tazas de agua","2 cdas de salsa teriyaki","1 taza de zanahorias congeladas","1 paquete de champiñones rebanados (escurridos si son de lata)","Parmesano para servir"],
  pasos:["Lava el arroz 2-3 veces y escúrrelo.","Ponlo en la arrocera con el agua y el teriyaki. Revuelve.","Agrega encima zanahorias y champiñones. No revuelvas.","Programa White Rice (Arroz blanco).","Deja reposar 5 min, revuelve y sirve con parmesano."],
  limpia:"Solo la olla de la arrocera."},
-{id:"arrozfrijoles",foto:6544376,n:"Arroz con frijoles negros y sofrito",e:"🍚",c:["almuerzo"],min:30,ap:"Arrocera",
+{id:"arrozfrijoles",foto:27556972,n:"Arroz con frijoles negros y sofrito",e:"🍚",c:["almuerzo"],min:30,ap:"Arrocera",
  usa:[["arroz"],["frijoles"],["sofrito"],["ajo"],["cebolla"]],
  ing:["1 taza de arroz","3/4 taza de agua","1 lata de frijoles negros (con su líquido)","1 cda de sofrito","1/2 cda de ajo picado","1 cda de cebolla picada del frasco","Sal y pimienta"],
  pasos:["Lava el arroz y ponlo en la arrocera.","Agrega agua, frijoles con su líquido, sofrito, ajo y cebolla.","Revuelve, agrega sal y pimienta.","Programa White Rice (Arroz blanco).","Reposa 5 min, revuelve y sirve."],
@@ -223,7 +245,7 @@ const R=[
  pasos:["Pon en la arrocera el arroz, el condimento, el agua y la mantequilla. Revuelve muy bien para que no queden grumos.","Programa Porridge. Anota la hora de inicio y de fin.","A los 25 min, revisa: el arroz debe estar tierno y sin agua. Si no, cierra y deja 5 min más.","Revuelve, agrega el parmesano y deja reposar 5 min tapado.","Anota cómo quedó: ¿firme, blando, seco? Así ajustamos el agua o el tiempo.","Si no sale bien, plan B en olla (método de la caja): saltea el arroz 2 min en 1 cda de aceite de oliva extra virgen, agrega 2 1/2 tazas de agua y el condimento, y cocina sin tapa a fuego lento 20 min, revolviendo. Termina con la mantequilla y el parmesano."],
  aviso:"Primera vez en arrocera. Lundberg no tiene método oficial para arrocera: las cantidades son las de la caja para olla. Anoten el tiempo y el resultado.",
  limpia:"Solo la olla de la arrocera."},
-{id:"fideos",foto:32083398,n:"Fideos cremosos con parmesano y champiñones",e:"🍜",c:["facil"],min:20,ap:"Microondas",
+{id:"fideos",foto:19805083,n:"Fideos cremosos con parmesano y champiñones",e:"🍜",c:["facil"],min:20,ap:"Microondas",
  usa:[["fideos"],["champi",1],["aceite"],["parmesano"]],
  ing:["1 taza de fideos secos","2 tazas de agua","1 paquete de champiñones rebanados (escurridos si son de lata)","1 cda de aceite de oliva extra virgen","3 cdas de parmesano rallado","Sal y pimienta"],
  pasos:["En un bowl grande apto para microondas: fideos, agua y una pizca de sal.","Microondas 8 min. Revuelve y revisa.","Sigue de a 1 min, revolviendo, hasta que estén suaves (unos 2 min más de lo que dice el paquete).","Agrega champiñones, aceite, parmesano y pimienta. Revuelve.","Calienta 1 min más y sirve."],
@@ -233,17 +255,17 @@ const R=[
  ing:["10-12 papitas amarillas, cortadas por la mitad","1 cda de aceite de oliva extra virgen","1/2 cdta de paprika","Sal y pimienta","Queso cheddar rallado","Yogur griego para acompañar"],
  pasos:["Mezcla las papas con el aceite, paprika, sal y pimienta directo en la canasta.","Air fryer a 400°F, 18-20 min, moviendo la canasta a la mitad.","Pincha una papa: el tenedor debe entrar suave.","Agrega el queso y 2 min más.","Sirve con yogur griego."],
  limpia:"Todo en la canasta."},
-{id:"burrito",foto:5848057,n:"Burritos de huevo con tocino y queso",e:"🌯",c:["extras"],min:15,ap:"Microondas",
+{id:"burrito",foto:40747413,n:"Burritos de huevo con tocino y queso",e:"🌯",c:["extras","desayuno"],min:15,ap:"Microondas",
  usa:[["huevos",4],["leche"],["tocino"],["tortillas",.5],["cheddar"]],
  ing:["4 huevos","4 cdas de leche","4 tiras de tocino","2 tortillas de harina","Queso cheddar","Sal y pimienta"],
  pasos:["Pon el tocino en un plato entre 2 toallas de papel. Microondas 3-4 min, hasta que esté crujiente.","En una taza grande, bate los huevos con la leche, sal y pimienta.","Microondas 45 seg, revuelve y 30-45 seg más hasta que cuaje.","Calienta las tortillas 15 seg.","Arma: huevo, tocino desmenuzado y queso. Enrolla."],
  limpia:"Una taza y un plato."},
-{id:"hash",n:"Hash browns crujientes con huevo",e:"🥞",c:["extras"],min:20,ap:"Air fryer y microondas",
+{id:"hash",n:"Hash browns crujientes con huevo",e:"🥞",c:["extras","desayuno"],min:20,ap:"Air fryer y microondas",
  usa:[["hashb"],["huevos",2],["leche"],["cheddar"]],
  ing:["4 hash browns congelados","2 huevos","1 cda de leche","Sal, pimienta y paprika","Queso cheddar (opcional)"],
  pasos:["Pon los hash browns en el air fryer sin precalentar. 400°F, 10-12 min, dándolos vuelta a la mitad.","Bate los huevos con la leche, sal y pimienta en una taza.","Microondas 45 seg, revuelve y 30 seg más.","Sirve el huevo sobre los hash browns con paprika y queso."],
  limpia:"El air fryer casi no se ensucia."},
-{id:"avena",foto:4071738,n:"Avena con canela y bayas",e:"🫐",c:["extras"],min:10,ap:"Microondas",
+{id:"avena",foto:8023873,n:"Avena con canela y bayas",e:"🫐",c:["extras","desayuno"],min:10,ap:"Microondas",
  usa:[["avena"],["leche"],["canela"],["bayas"]],
  ing:["1 taza de avena","2 tazas de leche","1/2 cdta de canela","1/2 cdta de vainilla","1 taza de bayas congeladas","1 sobre de stevia (opcional)"],
  pasos:["En un bowl grande, mezcla avena, leche y canela.","Microondas 3 min. Revuelve.","Microondas 2 min más, hasta que espese.","Agrega vainilla y stevia. Revuelve.","Sirve con las bayas encima."],
@@ -258,7 +280,7 @@ const R=[
  ing:["2 salchichas italianas en rodajas de 1 cm","10 papitas amarillas en cubos de 1 cm","1 cda de aceite de oliva extra virgen","2 cdas de cebolla picada del frasco","1/2 cdta de ajo picado","1/2 cdta de paprika","Sal y pimienta"],
  pasos:["Sartén grande a fuego medio con el aceite. Pon las papas, sal y pimienta. Tapa y cocina 10 min, moviendo cada 2-3 min.","Agrega la salchicha. Cocina sin tapa 8 min, moviendo, hasta que no quede rosada por dentro.","Agrega cebolla, ajo y paprika. Revuelve 2 min.","Pincha una papa: debe estar suave. Sirve."],
  limpia:"Una sartén."},
-{id:"pizzatortilla",foto:6068717,n:"Pizza de tortilla con carne y cheddar",e:"🍕",c:["facil"],min:25,ap:"Sartén y air fryer",
+{id:"pizzatortilla",foto:8556831,n:"Pizza de tortilla con carne y cheddar",e:"🍕",c:["facil"],min:25,ap:"Sartén y air fryer",
  usa:[["molida",.5],["aceite"],["sofrito"],["tomate"],["tortillas",.5],["cheddar"]],
  ing:["1/2 lb de carne molida","1 cda de aceite de oliva extra virgen","1 cda de sofrito","1 cda de pasta de tomate + 1 cda de agua (para la salsa)","2 tortillas de harina","1/2 taza de queso cheddar rallado","Sal y pimienta"],
  pasos:["Sartén a fuego medio con el aceite. Carne 6-8 min, desmenuzándola, hasta que no quede rosada. Agrega el sofrito, sal y pimienta.","Mezcla la pasta de tomate con 1 cda de agua. Unta la mitad sobre cada tortilla.","Pon carne y cheddar encima.","Air fryer a 400°F por 4-5 min, de a una, hasta que el queso se derrita y el borde esté crujiente.","Deja reposar 1 min y corta en triángulos."],
@@ -283,7 +305,7 @@ const R=[
  ing:["8 tiras de tocino en trocitos","4 salchichas italianas en rodajas","1/2 lb de carne molida","2 cdas de sofrito","1 cda de ajo picado","4 cdas de cebolla picada del frasco","4 latas de frijoles negros (con su líquido)","1 taza de agua","Pimienta y sal (probar antes)","Bolsas o recipientes para congelar"],
  pasos:["Olla grande a fuego medio. Tocino 5 min, hasta que suelte grasa.","Agrega salchicha y carne molida. Dora 8-10 min, desmenuzando la carne, hasta que no quede rosada.","Agrega sofrito, ajo y cebolla. Revuelve 2 min.","Agrega los frijoles con su líquido y 1 taza de agua. Hierve, baja el fuego y cocina 15 min, revolviendo.","Sirve 2 porciones hoy con arroz recién hecho.","Deja enfriar el resto 30-40 min con la olla destapada.","Reparte en 2 recipientes o bolsas (2 porciones cada una), deja 1 dedo de espacio, saca el aire y escribe la fecha. Congelador hasta 3 meses.","Para comer: pasa al refri la noche anterior, calienta en el microondas hasta que hierva y sirve con arroz recién hecho."],
  limpia:"Una olla grande."},
-{id:"clentejas",n:"Lentejas guisadas: come hoy y congela",e:"🍲",c:["congelar"],min:45,ap:"Olla grande",rinde:"6 porciones (1 comida hoy y 2 para congelar)",
+{id:"clentejas",foto:35646479,n:"Lentejas guisadas: come hoy y congela",e:"🍲",c:["congelar"],min:45,ap:"Olla grande",rinde:"6 porciones (1 comida hoy y 2 para congelar)",
  usa:[["tocino"],["salchicha"],["sofrito"],["ajo"],["cebolla"],["lentejas"],["zanahoria",1],["bolsas"]],
  ing:["6 tiras de tocino en trocitos","2 salchichas italianas en rodajas","2 cdas de sofrito","1 cda de ajo picado","4 cdas de cebolla picada del frasco","4 latas de lentejas (con su líquido)","2 tazas de zanahorias congeladas (1 bolsa)","1 taza de agua","Pimienta y sal (probar antes)","Bolsas o recipientes para congelar"],
  pasos:["Olla grande a fuego medio. Tocino 4-5 min.","Agrega la salchicha y dora 6-8 min, hasta que no quede rosada.","Agrega sofrito, ajo y cebolla. Revuelve 2 min.","Agrega lentejas con su líquido, zanahorias y 1 taza de agua. Hierve, baja el fuego y cocina 15 min.","Sirve 2 porciones hoy.","Deja enfriar el resto 30-40 min.","Reparte en 2 recipientes (2 porciones cada uno), saca el aire, escribe la fecha. Congelador hasta 3 meses.","Para comer: pasa al refri la noche anterior y calienta en el microondas hasta que hierva."],
@@ -315,14 +337,14 @@ const R=[
  ing:["1/2 lb de carne (1 o 2 bifes)","1/2 bolsa de papas fritas congeladas","1 cda de aceite de oliva extra virgen","1/2 cdta de ajo picado","Sal y pimienta","Ketchup para servir"],
  pasos:["Saca la carne de la nevera 15 min antes. Sécala con papel y sazona con sal y pimienta.","Pon las papas fritas en el air fryer a 400°F y sigue el tiempo de la bolsa, moviendo la canasta a la mitad.","Sartén bien caliente (fuego medio-alto) con el aceite. Pon el bife 3-4 min por lado si tiene 1 pulgada de grueso (2-3 min si es más fino). Meta: 145°F si tienen termómetro.","Los últimos 30 seg agrega el ajo.","Deja reposar el bife 3 min. Sirve con las papas y ketchup."],
  limpia:"Una sartén y la canasta del air fryer."},
-{id:"avenacacao",n:"Avena horneada de cacao en taza",e:"🍫",c:["extras"],min:10,ap:"Microondas",
+{id:"avenacacao",n:"Avena horneada de cacao en taza",e:"🍫",c:["extras","desayuno"],min:10,ap:"Microondas",
  usa:[["avena"],["huevos",2],["leche"],["cacao"],["polvo"],["chispas"]],
  ing:["Por taza (haz 2):","1/2 taza de avena","1 huevo","1/3 taza de leche","1 cda de cacao","1/2 cdta de polvo de hornear","1 cda de chispas de chocolate","1 sobre de stevia"],
  pasos:["En cada taza, mezcla todo menos las chispas.","Agrega las chispas y revuelve.","Microondas 2 min. Mete un tenedor: si sale mojado, 30 seg más.","Deja enfriar 2 min y come en la misma taza."],
  limpia:"Se come en la taza donde se cocinó."}
 
 ];
-let tab="almuerzo",abierta=null,cocinado=null;
+let tab="almuerzo",abierta=null,cocinado=null,buscarTexto="";
 const vista=document.getElementById("vista"),nav=document.getElementById("nav");
 function cargar(){try{return JSON.parse(localStorage.getItem("ollita2")||"{}")}catch(e){return{}}}
 function guardar(o){try{localStorage.setItem("ollita2",JSON.stringify(o))}catch(e){}}
@@ -332,30 +354,39 @@ function poner(k,v){const o=cargar();o.s=o.s||{};o.s[k]=v;guardar(o)}
 function fmt(n){const e=Math.floor(n);return n%1===0?String(n):(e?e+" ":"")+"1/2"}
 function falta(r){return r.usa.filter(([k,q])=>{const p=pi(k);return p.t==="c"?stock(k)<q:!stock(k)}).map(([k])=>pi(k).n)}
 function lista(){const out=[];P.forEach(p=>{const v=stock(p.k);if(p.t==="c"&&v<=p.min)out.push({k:p.k,s:p.s,txt:p.n+" (quedan "+fmt(v)+" "+p.u+")"});if(p.t==="h"&&!v)out.push({k:p.k,s:p.s,txt:p.n})});(cargar().extra||[]).forEach((e,i)=>out.push({k:"x:"+i,s:e.s,txt:e.t}));return out}
-function pintaNav(){const n=lista().length;nav.innerHTML="";CATS.forEach(c=>{const b=document.createElement("button");b.className=c.id===tab?"on":"";b.innerHTML=`<b>${c.e}</b>${c.n}${c.id==="super"&&n?`<span class="badge">${n}</span>`:""}`;b.onclick=()=>{tab=c.id;abierta=null;cocinado=null;pinta()};nav.appendChild(b)})}
+function pintaNav(){const n=lista().length;nav.setAttribute("aria-label","Secciones de la aplicación");nav.innerHTML="";CATS.forEach(c=>{const b=document.createElement("button");b.className=c.id===tab?"on":"";b.setAttribute("aria-current",c.id===tab?"page":"false");b.innerHTML=`<b aria-hidden="true">${c.e}</b>${c.n}${c.id==="super"&&n?`<span class="badge">${n}</span>`:""}`;b.onclick=()=>{tab=c.id;abierta=null;cocinado=null;vista.scrollTop=0;pinta()};nav.appendChild(b)})}
 function pinta(){
- pintaNav();vista.scrollTop=0;
+ pintaNav();
  if(cocinado){pintaCocinado();return}
  if(abierta){pintaReceta();return}
  if(tab==="super"){pintaSuper();return}
  const n=lista().length;
- const rs=R.filter(r=>r.c.includes(tab));
- vista.innerHTML=(n?`<button class="banner" id="ban">🛒 Faltan ${n} cosas en la despensa. Toca para ver la lista.</button>`:"")+
-  rs.map(r=>{const f=falta(r);return `<button class="tarjeta" data-id="${r.id}"><div class="emoji">${r.foto?`<img src="${fotoUrl(r.foto,160)}" loading="lazy" onerror="this.replaceWith('${r.e}')">`:r.e}</div><div><h2>${r.n}</h2><span>${r.min} min · ${r.ap}</span>${f.length?`<br><span class="falta">Falta: ${f.join(", ")}</span>`:""}</div></button>`}).join("")+`<div class="pie">${TIP}<br>Fotos de referencia: Pexels.</div>`;
+ const rs=R;
+ const nombreTab=CATS.find(c=>c.id===tab)?.n||"Recetas";
+ const rDestacada=R.find(r=>r.id==="arrozpollo");
+ vista.innerHTML=(n?`<button class="banner" id="ban">🛒 Faltan ${n} cosas en la despensa. Toca para ver la lista.</button>`:"")+`<section class="inicio"><p class="inicio-kicker">Recetas de casa · para Ale y Fedito</p><h2>${buscarTexto?"Encuentra tu receta":"¿Qué cocinamos hoy?"}</h2><p>${buscarTexto?"Busca por plato o ingrediente.":"Ideas sencillas para compartir, cocinar sin apuro y disfrutar juntos."}</p></section>${tab==="almuerzo"&&!buscarTexto?`<button class="destacada" id="verDestacada"><img alt="" src="${fotoUrl(rDestacada.foto,240)}" loading="lazy"><span><small>Para empezar</small><strong>${rDestacada.n}</strong>${rDestacada.min} min · Ver receta →</span></button>`:""}<label class="busqueda"><span aria-hidden="true">⌕</span><input id="buscar" type="search" value="${buscarTexto.replace(/"/g,"&quot;")}" placeholder="Busca un plato o ingrediente" aria-label="Buscar recetas"></label><div class="filters"><select id="tiempoFiltro" aria-label="Filtrar por tiempo"><option value="0">Cualquier tiempo</option><option value="20">Hasta 20 min</option><option value="30">Hasta 30 min</option><option value="45">Hasta 45 min</option></select><select id="metodoFiltro" aria-label="Filtrar por método"><option value="todos">Cualquier método</option>${[...new Set(R.map(r=>r.ap))].map(m=>`<option value="${m}">${m}</option>`).join("")}</select><label><input id="sinCarneFiltro" type="checkbox"> Sin carne ni pescado</label><select id="ordenFiltro" aria-label="Ordenar recetas"><option value="actual">Orden original</option><option value="rapidas">Más rápidas</option><option value="nombre">Nombre A–Z</option></select></div><p class="seccion-etiqueta" id="seccionEtiqueta">${buscarTexto?"Resultados":nombreTab}</p><div class="resultado-vacio" id="sinResultados">No encontramos recetas con esos filtros.<br>Prueba otra búsqueda o quita algún filtro.</div>`+
+  `<div id="recipeGrid">${rs.map(r=>{const f=falta(r);return `<button class="tarjeta" data-id="${r.id}"><div class="emoji">${r.foto?`<img alt="Foto de ${r.n}" src="${fotoUrl(r.foto,360)}" loading="lazy" decoding="async" onerror="this.replaceWith('${r.e}')">`:`<span aria-hidden="true">${r.e}</span>`}</div><div><h2>${r.n}</h2><span>${r.min} min · ${r.ap}</span>${f.length?`<br><span class="falta">Falta: ${f.join(", ")}</span>`:""}</div></button>`}).join("")}</div><div class="pie">Fotos: <a href="https://www.pexels.com/license/" target="_blank" rel="noreferrer">Pexels</a> · ${TIP}</div>`;
  const b=document.getElementById("ban");if(b)b.onclick=()=>{tab="super";pinta()};
- vista.querySelectorAll(".tarjeta").forEach(b=>b.onclick=()=>{abierta=b.dataset.id;pinta()});
+ const verDestacada=document.getElementById("verDestacada");if(verDestacada)verDestacada.onclick=()=>{abierta=rDestacada.id;vista.scrollTop=0;pinta()};
+ const input=document.getElementById("buscar"),time=document.getElementById("tiempoFiltro"),method=document.getElementById("metodoFiltro"),vegetal=document.getElementById("sinCarneFiltro"),order=document.getElementById("ordenFiltro");
+ const filtrar=()=>{const q=input.value.trim().toLowerCase();buscarTexto=input.value.trim();const max=+time.value;let cards=[...vista.querySelectorAll(".tarjeta")];if(order.value==="rapidas")cards.sort((a,b)=>R.find(r=>r.id===a.dataset.id).min-R.find(r=>r.id===b.dataset.id).min);else if(order.value==="nombre")cards.sort((a,b)=>R.find(r=>r.id===a.dataset.id).n.localeCompare(R.find(r=>r.id===b.dataset.id).n,"es"));else cards.sort((a,b)=>R.findIndex(r=>r.id===a.dataset.id)-R.findIndex(r=>r.id===b.dataset.id));const grid=document.getElementById("recipeGrid");cards.forEach(card=>grid.appendChild(card));let visibles=0;cards.forEach(card=>{const recipe=R.find(r=>r.id===card.dataset.id),texto=(recipe.n+" "+recipe.ing.join(" ")+" "+recipe.ap+" "+recipe.usa.map(([k])=>pi(k).n).join(" ")).toLowerCase();const tieneCarne=/pollo|carne|bife|res |tocino|salchicha|camar[oó]n|salm[oó]n|marisco|jam[oó]n|beef|bacon|langosta/.test(texto);const mostrar=texto.includes(q)&&(!!q||recipe.c.includes(tab))&&(!max||recipe.min<=max)&&(method.value==="todos"||recipe.ap===method.value)&&(!vegetal.checked||!tieneCarne);card.hidden=!mostrar;if(mostrar)visibles++});document.getElementById("sinResultados").style.display=visibles?"none":"block";document.getElementById("seccionEtiqueta").textContent=q?"Resultados":nombreTab};[input,time,method,vegetal,order].forEach(el=>el.addEventListener(el===input?"input":"change",filtrar));filtrar();
+ vista.querySelectorAll(".tarjeta").forEach(b=>b.onclick=()=>{abierta=b.dataset.id;vista.scrollTop=0;pinta()});
 }
 function pintaReceta(){
  const r=R.find(x=>x.id===abierta),o=cargar(),c=o.c||{},f=falta(r);
- vista.innerHTML=`<button class="atras" id="atras">← Volver</button>${r.foto?`<img class="foto" src="${fotoUrl(r.foto,700)}" onerror="this.remove()">`:""}<h2 class="titulo">${r.e} ${r.n}</h2>
- <div class="datos"><span class="dato">⏱️ ${r.min} min</span><span class="dato">🍳 ${r.ap}</span><span class="dato">👥 ${r.rinde||"2 personas"}</span></div>
+ const al=posiblesAlergenos(r),activo=r.activo||Math.max(5,Math.round(r.min*.4));
+ vista.innerHTML=`<button class="atras" id="atras">← Volver</button>${r.foto?`<img class="foto" alt="Foto de ${r.n}" loading="lazy" decoding="async" src="${fotoUrl(r.foto,900)}" onerror="this.remove()"><p class="foto-credit">Foto de referencia · <a href="${fotoPexels[r.foto]||"https://www.pexels.com/license/"}" target="_blank" rel="noreferrer">Pexels</a></p>`:""}<h2 class="titulo">${r.e} ${r.n}</h2><p>${r.descripcion||r.n+". Para "+(r.rinde||"2 personas")+", en "+r.ap.toLowerCase()+"."}</p>
+ <div class="datos"><span class="dato">⏱️ Total aprox. ${r.min} min</span><span class="dato">👐 Activo aprox. ${activo} min</span><span class="dato">🍳 ${r.ap}</span><span class="dato">👥 ${r.rinde||"2 personas"}</span></div>
+ <p class="foto-credit">El tiempo activo es orientativo; el total sigue el tiempo indicado en la receta.</p>
  ${f.length?`<div class="estado no">🛒 Te falta: ${f.join(", ")}. Ya está en la lista del súper.</div>`:`<div class="estado ok">✅ Tienes todo para esta receta.</div>`}
+ <div class="alergenos"><strong>Alérgenos posibles:</strong> ${al.length?al.join(", "):"no aparecen en los ingredientes escritos"}. Revisa también las etiquetas y advertencias de cada paquete.</div>
+ ${r.cambios?.length?`<h3>Posibles sustituciones</h3><ul>${r.cambios.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}
  <h3>Ingredientes</h3><div class="ing">${r.ing.map((x,i)=>`<label><input type="checkbox" data-k="${r.id}-${i}" ${c[r.id+"-"+i]?"checked":""}><span>${x}</span></label>`).join("")}</div>
  <h3>Pasos</h3><ol class="pasos">${r.pasos.map(p=>`<li><span>${p}</span></li>`).join("")}</ol>
  ${r.aviso?`<div class="aviso">⚠️ ${r.aviso}</div>`:""}
  <div class="limpia">🧽 ${r.limpia}</div>
  <button class="btn" id="coci">✅ ¡Ya la cociné!</button>`;
- document.getElementById("atras").onclick=()=>{abierta=null;pinta()};
+ document.getElementById("atras").onclick=()=>{abierta=null;vista.scrollTop=0;pinta()};
  vista.querySelectorAll("input").forEach(i=>i.onchange=()=>{const x=cargar();x.c=x.c||{};x.c[i.dataset.k]=i.checked;guardar(x)});
  document.getElementById("coci").onclick=()=>cocinar(r);
 }
@@ -376,6 +407,8 @@ function pintaCocinado(){
  document.getElementById("listo").onclick=()=>{cocinado=null;abierta=null;pinta()};
 }
 const fotoUrl=(i,w)=>"https://images.pexels.com/photos/"+i+"/pexels-photo-"+i+".jpeg?auto=compress&cs=tinysrgb&w="+w;
+const fotoPexels={40987135:"https://www.pexels.com/es-es/foto/delicioso-bol-de-arroz-con-pollo-a-la-parrilla-y-verduras-40987135/",35156472:"https://www.pexels.com/photo/delicious-chicken-stew-with-potatoes-and-herbs-35156472/",32558899:"https://www.pexels.com/photo/delicious-mexican-beef-and-rice-dish-in-rustic-setting-32558899/",9304087:"https://www.pexels.com/photo/pasta-dish-on-white-ceramic-plate-9304087/",3264572:"https://www.pexels.com/photo/close-up-photograph-of-a-plate-with-tacos-3264572/",13994283:"https://www.pexels.com/photo/fresh-picadillo-in-pan-left-on-colorful-tea-towel-13994283/",5019630:"https://www.pexels.com/photo/cooked-meat-and-mashed-potato-on-ceramic-plate-5019630/",37120571:"https://www.pexels.com/photo/gourmet-steak-and-eggs-with-spinach-on-plate-37120571/",27556972:"https://www.pexels.com/photo/traditional-caribbean-cuisine-27556972/",19805083:"https://www.pexels.com/photo/pasta-with-mushrooms-on-a-black-plate-a-bowl-of-salad-and-a-dipping-sauce-19805083/",40747413:"https://www.pexels.com/photo/close-up-of-freshly-prepared-breakfast-burrito-40747413/",8023873:"https://www.pexels.com/photo/close-up-shot-of-an-oatmeal-in-a-bowl-8023873/",35646479:"https://www.pexels.com/photo/rustic-lentil-stew-with-red-bell-peppers-35646479/",8556831:"https://www.pexels.com/photo/meal-with-tortilla-and-tea-8556831/"};
+function posiblesAlergenos(r){const t=(r.n+" "+r.ing.join(" ")).toLowerCase(),a=[];if(/harina|tortilla|pan|fideo|pasta|ñoqui|raviol/.test(t))a.push("trigo o gluten");if(/leche|mantequilla|queso|crema|parmesano|cheddar|yogur|heavy cream/.test(t))a.push("leche");if(/huevo/.test(t))a.push("huevo");if(/soya|teriyaki/.test(t))a.push("soya");if(/salm[oó]n|pescado/.test(t))a.push("pescado");if(/camar[oó]n|langosta|mariscos/.test(t))a.push("mariscos");if(/man[ií]|almendra|nuez/.test(t))a.push("frutos secos o maní");return a}
 const TIENDAS=[["W","Walmart"],["C","Costco"]];
 function grupos(L){
  if(!L.length)return '<div class="vacio">No falta nada por ahora 🎉</div>';
@@ -383,15 +416,15 @@ function grupos(L){
 }
 function pintaSuper(){
  const L=lista();
- vista.innerHTML=`<h2 class="titulo">🛒 Por comprar</h2>
- <div class="fila"><input class="inp" id="nuevo" placeholder="Agregar algo que falta..." autocomplete="off"><select class="mini" id="tienda">${TIENDAS.map(([c,n])=>`<option value="${c}">${n}</option>`).join("")}</select><button class="mini" id="add">Agregar</button></div>
+ vista.innerHTML=`<h2 class="titulo">🛒 Por comprar</h2><p>La lista se guarda en este dispositivo. Usa “Enviar la lista a mamá” para compartirla cuando termines.</p>
+ <div class="fila"><input class="inp" id="nuevo" aria-label="Nuevo producto para comprar" placeholder="Agregar algo que falta..." autocomplete="off"><select class="mini" id="tienda" aria-label="Tienda">${TIENDAS.map(([c,n])=>`<option value="${c}">${n}</option>`).join("")}</select><button class="mini" id="add">Agregar</button></div>
  ${grupos(L)}
  ${L.length?'<button class="btn" id="comp">📤 Enviar la lista a mamá</button>':""}
  <h3>Mi despensa</h3>
  ${P.map(p=>p.t==="c"?`<div class="fila"><div class="n">${p.n}<small>${p.u}</small></div><button class="mini" data-m="${p.k}">−</button><span class="cant">${fmt(stock(p.k))}</span><button class="mini" data-a="${p.k}">+</button></div>`:`<div class="fila"><div class="n">${p.n}</div><button class="mini" data-h="${p.k}">${stock(p.k)?"Hay ✅":"No hay ❌"}</button></div>`).join("")}`;
  vista.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{const k=b.dataset.k;
   if(k.startsWith("x:")){const o=cargar();(o.extra=o.extra||[]).splice(+k.slice(2),1);guardar(o)}
-  else{const p=pi(k);poner(p.k,p.t==="c"?Math.max(p.ini,p.min+p.step*2):true)}
+  else{const p=pi(k);if(p.t==="c"){const actual=prompt("¿Cuánto tienes ahora? Escribe la cantidad en "+p.u+".",String(stock(k)));if(actual===null)return;const cantidad=Number(actual.replace(",","."));if(!Number.isFinite(cantidad)||cantidad<0){alert("Escribe una cantidad válida.");return}poner(p.k,cantidad)}else poner(p.k,true)}
   pinta()});
  const ad=()=>{const i=document.getElementById("nuevo"),t=i.value.trim();if(!t)return;const o=cargar();(o.extra=o.extra||[]).push({t,s:document.getElementById("tienda").value});guardar(o);pinta()};
  document.getElementById("add").onclick=ad;
